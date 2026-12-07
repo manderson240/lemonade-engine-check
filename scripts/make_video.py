@@ -77,7 +77,7 @@ SEGMENTS = [
     {
         "id": "05_humaneval",
         "card": [
-            "Local ties cloud on HumanEval+",
+            "Local solved as many as cloud",
             "Qwen4-35B-A3B, local through Lemonade:   113 and 112 of 124",
             "deepseek-v4.1-flash, cloud:   113 and 112 of 124",
             "Final answer, 2 runs each, Lemonade 2026.50.3. Local runs allowed zero cloud calls",
