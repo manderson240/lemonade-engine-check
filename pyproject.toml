@@ -1,7 +1,7 @@
 [project]
 name = "lemonade-engine-check"
 version = "0.1.0"
-description = "Verify every Lemonade engine, compile the results into a collection.router fleet, and run a guarded autonomous agent through it."
+description = "Check which model and engine pairs on your Lemonade server work with coding agents, and which pair to use for each kind of request."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Michael Anderson" }]

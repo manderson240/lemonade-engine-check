@@ -42,6 +42,7 @@ on llama.cpp Vulkan solved 113 and 112 of 124 HumanEval+ tasks and the cloud mod
 local runs. Paired on the same tasks, the difference is 0 points with a 95% interval of 5 to 6
 points either way ([paired_stats.txt](results/humaneval-eval/paired_stats.txt)), so this rules out a
 large gap, not a small one ([Coding agent evaluation](docs/DETAILS.md#coding-agent-evaluation)).
+The pass conditions were written down before the final runs, in [EVAL.md](EVAL.md).
 
 **Which coding agent will work on which pair.** The checker turns its results into a ready or not
 ready call per agent harness, from the API each one speaks (Codex `/v1/responses`, Claude Code
@@ -121,15 +122,15 @@ run, and two checks reject any number or pass or fail claim that is not in the r
 
 - **A hidden context overflow.** `lemonade launch codex` on Qwen3-0.6B loaded at 8192 showed only
   "stream disconnected". In that launcher run Codex's first request was 8666 tokens, and the server
-log said so
-  ([run](results/published/launch-codex-qwen3-0.6b-2026.50.5.json), replay with
+  log said so ([run](results/published/launch-codex-qwen3-0.6b-2026.50.5.json), replay with
   `scripts/cold_open.sh`). Through lemond the overflow is HTTP 200 and one bare `data:` line, where
   llama-server itself returns HTTP 400. My ask: pass the HTTP 400 through.
 - **Messages stream index gap.** A streamed Messages tool call through lemond starts at block index
   1, and the official Messages API Python SDK 1.4.0 raises IndexError on it
   ([raw stream and SDK run](results/published/messages-index-qwen3-0.6b-2026.50.5.json)). Open PR
   [lemonade-sdk/lemonade#4334](https://github.com/lemonade-sdk/lemonade/pull/4334), by its code,
-  numbers that call from 0.
+  numbers that call from 0. Its author asked for a test, so I wrote one that fails 4 checks on the old
+  numbering ([test PR](https://github.com/Izayauh/lemonade/pull/1)).
 - **HRX code fence.** The HRX build hrx-b129 wraps `json_object` replies in a code fence, `enginecheck
   bisect` pinned it to the engine, and hrx-b148 run directly returns valid JSON
   ([bisect](results/published/bisect/), [hrx-b148](results/published/hrx-b148/)).
