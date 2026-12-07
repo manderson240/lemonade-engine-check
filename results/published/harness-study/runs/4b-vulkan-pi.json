@@ -1,0 +1,36 @@
+{
+ "pair": "4b-vulkan",
+ "harness": "pi",
+ "model": "Qwen3-4B-GGUF",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "pi -p --mode json --no-session --provider Lemonade --model Qwen3-4B-GGUF How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 8.8,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "ctx_size": 32768,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "recipe_options_after": {
+  "ctx_size": 32768,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "worked",
+ "exit": 0,
+ "shell_commands": [
+  "find . -type f -name \"*.txt\" | wc -l"
+ ],
+ "final_text": "There are 3 `.txt` files in the current directory.",
+ "answer_says_3": true,
+ "raw_file": "results/published/harness-study/runs/4b-vulkan-pi.raw.txt",
+ "server_log": [
+  "2026-12-06 23:29:22.719 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:29:22.723 [Info] (Process) 0.21.719.667 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 8872, t_last = 450409165571",
+  "2026-12-06 23:29:29.099 [Info] (Process) 0.28.095.083 I slot print_timing: id  0 | task 602 | prompt eval time =     573.62 ms /  1353 tokens (    0.42 ms per token,  2358.72 tokens per second)",
+  "2026-12-06 23:29:29.099 [Info] (Process) 0.28.095.175 I slot      release: id  0 | task 602 | stop processing: n_tokens = 1719, truncated = 0",
+  "2026-12-06 23:29:29.125 [Info] (Server) POST /api/v1/chat/completions - Streaming"
+ ],
+ "run_at": "2026-12-06T23:29:00"
+}

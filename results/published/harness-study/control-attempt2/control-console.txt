@@ -1,0 +1,4 @@
+4b-vulkan  codex     failed   exit=0 shell=2 three=False 66.2s
+4b-vulkan  pi        worked   exit=0 shell=1 three=True 9.1s
+4b-vulkan  opencode  worked   exit=0 shell=1 three=True 68.8s
+exit=0

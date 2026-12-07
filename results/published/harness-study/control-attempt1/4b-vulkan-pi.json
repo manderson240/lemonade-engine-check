@@ -1,0 +1,38 @@
+{
+ "pair": "4b-vulkan",
+ "harness": "pi",
+ "model": "Qwen3-4B-GGUF",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "pi -p --mode json --no-session --provider Lemonade --model Qwen3-4B-GGUF How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 12.7,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "ctx_size": 16384,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "recipe_options_after": {
+  "ctx_size": 16384,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "worked",
+ "exit": 0,
+ "shell_commands": [
+  "ls -1 *.txt | wc -l"
+ ],
+ "final_text": "There are 3 .txt files in the current directory.",
+ "answer_says_3": true,
+ "raw_file": "results/published/harness-study/runs/4b-vulkan-pi.raw.txt",
+ "server_log": [
+  "2026-12-06 23:23:08.507 [Info] (Process) 0.53.345.206 I slot print_timing: id  0 | task 1651 | prompt eval time =     515.77 ms /   592 tokens (    0.87 ms per token,  1147.81 tokens per second)",
+  "2026-12-06 23:23:08.507 [Info] (Process) 0.53.345.636 I slot      release: id  0 | task 1651 | stop processing: n_tokens = 11523, truncated = 0",
+  "2026-12-06 23:23:09.241 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:23:09.247 [Info] (Process) 0.54.085.568 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 11523, t_last = 450035920803",
+  "2026-12-06 23:23:19.442 [Info] (Process) 1.04.280.821 I slot print_timing: id  0 | task 2181 | prompt eval time =     570.97 ms /  1345 tokens (    0.42 ms per token,  2355.63 tokens per second)",
+  "2026-12-06 23:23:19.442 [Info] (Process) 1.04.280.919 I slot      release: id  0 | task 2181 | stop processing: n_tokens = 1964, truncated = 0",
+  "2026-12-06 23:23:19.476 [Info] (Server) POST /api/v1/chat/completions - Streaming"
+ ],
+ "run_at": "2026-12-06T23:22:06"
+}

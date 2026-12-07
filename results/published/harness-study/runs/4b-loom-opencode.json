@@ -1,0 +1,55 @@
+{
+ "pair": "4b-loom",
+ "harness": "opencode",
+ "model": "Qwen3-4B-Loom",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "opencode run --format json --dir ~/dev/lemonade-engine-check/build/harness-scratch/harness-de55wv_7/work -m lemonade/Qwen3-4B-Loom How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 61.7,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "loom_args": ""
+ },
+ "recipe_options_after": {
+  "loom_args": ""
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "worked",
+ "exit": 0,
+ "shell_commands": [
+  "find . -maxdepth 1 -type f -name \"*.txt\" | wc -l"
+ ],
+ "final_text": "3",
+ "answer_says_3": true,
+ "raw_file": "results/published/harness-study/runs/4b-loom-opencode.raw.txt",
+ "server_log": [
+  "2026-12-06 23:32:08.582 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:32:09.090 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:32:48.614 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:32:48.616 [Info] (Process) 135.00.738.060 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 352, t_last = 450568479737",
+  "2026-12-06 23:32:48.673 [Info] (Process) 135.00.794.763 I slot print_timing: id  0 | task 1389 | prompt eval time =      28.57 ms /   305 tokens (    0.09 ms per token, 10677.40 tokens per second)",
+  "2026-12-06 23:32:48.673 [Info] (Process) 135.00.795.362 I slot      release: id  0 | task 1389 | stop processing: n_tokens = 338, truncated = 0",
+  "2026-12-06 23:32:51.346 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:32:51.348 [Info] (Process) 135.03.470.018 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 338, t_last = 450616087314",
+  "2026-12-06 23:32:51.409 [Info] (Process) 135.03.530.550 I slot print_timing: id  0 | task 1396 | prompt eval time =      33.78 ms /   306 tokens (    0.11 ms per token,  9059.42 tokens per second)",
+  "2026-12-06 23:32:51.409 [Info] (Process) 135.03.530.591 I slot      release: id  0 | task 1396 | stop processing: n_tokens = 339, truncated = 0",
+  "2026-12-06 23:32:53.801 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:32:53.803 [Info] (Process) 135.05.925.216 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 339, t_last = 450618822544",
+  "2026-12-06 23:32:53.871 [Info] (Process) 135.05.992.812 I slot print_timing: id  0 | task 1403 | prompt eval time =      40.63 ms /   284 tokens (    0.14 ms per token,  6990.43 tokens per second)",
+  "2026-12-06 23:32:53.871 [Info] (Process) 135.05.992.854 I slot      release: id  0 | task 1403 | stop processing: n_tokens = 317, truncated = 0",
+  "2026-12-06 23:32:58.023 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:32:58.025 [Info] (Process) 135.10.146.825 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 317, t_last = 450621284807",
+  "2026-12-06 23:32:58.079 [Info] (Process) 135.10.201.392 I slot print_timing: id  0 | task 1410 | prompt eval time =      27.24 ms /   276 tokens (    0.10 ms per token, 10131.04 tokens per second)",
+  "2026-12-06 23:32:58.080 [Info] (Process) 135.10.201.432 I slot      release: id  0 | task 1410 | stop processing: n_tokens = 309, truncated = 0",
+  "2026-12-06 23:32:59.583 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:32:59.585 [Info] (Process) 135.11.707.223 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 309, t_last = 450625493384",
+  "2026-12-06 23:32:59.658 [Info] (Process) 135.11.779.223 I slot print_timing: id  0 | task 1417 | prompt eval time =      27.73 ms /   127 tokens (    0.22 ms per token,  4580.37 tokens per second)",
+  "2026-12-06 23:32:59.659 [Info] (Process) 135.11.779.277 I slot      release: id  0 | task 1417 | stop processing: n_tokens = 240, truncated = 0",
+  "2026-12-06 23:33:00.007 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:33:00.009 [Info] (Process) 135.12.130.423 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 240, t_last = 450627071232",
+  "2026-12-06 23:33:00.046 [Info] (Process) 52.56.881.707 I slot      release: id  0 | task 86 | stop processing: n_tokens = 155, truncated = 0",
+  "2026-12-06 23:33:00.064 [Info] (Process) 135.12.185.885 I slot print_timing: id  0 | task 1425 | prompt eval time =      34.83 ms /   320 tokens (    0.11 ms per token,  9187.22 tokens per second)",
+  "2026-12-06 23:33:00.064 [Info] (Process) 135.12.186.010 I slot      release: id  0 | task 1425 | stop processing: n_tokens = 328, truncated = 0",
+  "2026-12-06 23:33:06.332 [Info] (Server) POST /api/v1/chat/completions - Streaming"
+ ],
+ "run_at": "2026-12-06T23:31:48"
+}

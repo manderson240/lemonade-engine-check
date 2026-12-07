@@ -25,6 +25,7 @@ from .checks import CHECKS, PASS
 from .client import LemonadeClient, ServerError, default_server
 from .discover import plan
 from .fleet import KINDS, candidates, caveat, pick
+from .harnesses import agents, agents_line
 from .report import html_page, markdown, summarize
 from .run import run_target
 
@@ -97,6 +98,7 @@ def verdicts(rows: list[dict], models: list[dict], server: str = "", goal: str =
                     "problems": problems,
                     "all_passed": bool(checks)
                     and all(s == PASS for v in checks.values() for s in v),
+                    "agents": agents(checks),
                 }
             )
     info = {m.get("id"): m for m in models}
@@ -230,6 +232,9 @@ def check(args: argparse.Namespace, client: LemonadeClient, models=None, system_
     system_info = system_info if system_info is not None else client.get_json("/api/v1/system-info")
     include = [s for s in args.models.split(",") if s] if args.models else None
     targets, skipped = plan(models, system_info, args.max_gb, include)
+    if getattr(args, "engines", ""):
+        want = [e.lower() for e in args.engines.split(",") if e]
+        targets = [t for t in targets if any(e in t["label"].lower() for e in want)]
     log = sys.stderr if args.json else sys.stdout
 
     on_disk = [s for s in skipped if s["reason"] != "not downloaded"]
@@ -367,6 +372,11 @@ def check(args: argparse.Namespace, client: LemonadeClient, models=None, system_
                 "   ERROR means a check could not be measured (server or connection problem), not\n"
                 "   that it failed. Those pairs get no route for it. Run again, or add --repeats 3."
             )
+        if any(t.get("agents") for t in v["targets"]):
+            print("Which coding agent should work on each pair (from the checks above):")
+            for t in v["targets"]:
+                if t.get("agents"):
+                    print(f"   {t['model']} on {t['engine']}: {agents_line(t['agents'])}")
         for t in v["targets"]:
             if t["load_error"]:
                 print(f"   could not load {t['model']} on {t['engine']}: {t['load_error'][:120]}")
@@ -419,6 +429,11 @@ def main(argv: list[str] | None = None) -> None:
         "--run",
         action="store_true",
         help="load and check (default: only show the plan)",
+    )
+    c.add_argument(
+        "--engines",
+        default="",
+        help="only engines whose label contains one of these comma separated parts, e.g. vulkan,loom",
     )
     c.add_argument(
         "--models",

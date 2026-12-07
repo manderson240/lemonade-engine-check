@@ -62,7 +62,17 @@ SEGMENTS = [
     {
         "id": "04_success",
         "cmd": "scripts/cold_open.sh --success | head -n 8",
-        "say": "With Qwen3 4B loaded at 32768 tokens, Codex finished the task. Four shell commands, three files counted, exit 0.",
+        "say": "Here is Codex on Qwen3 4B at 32768 tokens, a pair the checker calls ready for Codex. Four shell commands, three files counted, exit 0.",
+    },
+    {
+        "id": "04b_agents",
+        "card": [
+            "Did it predict which agent works?",
+            "Loom:   Codex no, failed.   pi, opencode yes, worked",
+            "Qwen3-0.6B at 8192:   Codex no, failed.   pi, opencode no, worked",
+            "4 of 6 held. Predictions committed before any agent ran",
+        ],
+        "say": "Then I tested the calls themselves. I committed the checker's call for each agent, then ran Codex, pi and opencode on the same small task. On Loom, Codex failed as predicted, because Loom does not serve the Responses route, and pi and opencode worked. On Qwen3 0.6B, Codex failed as predicted, but pi and opencode worked where the checker said not ready. On this small task they needed less than its 20 thousand token check. 4 of 6 calls held.",
     },
     {
         "id": "05_humaneval",
@@ -86,7 +96,7 @@ SEGMENTS = [
         "image": "docs/img/sweep.png",
         "crop": [0, 262, 1200, 294],
         "heading": "15 model and engine pairs, one endpoint",
-        "say": "Because it is one endpoint, I swept 15 model and engine pairs in one pass. It found two shapes to fix. Here is the Messages one. On 13 of the 15, a streamed Messages tool call starts at block 1. Open pull request 4334, by its code, numbers that tool call from 0. I wrote a code test for that on its branch.",
+        "say": "Because it is one endpoint, I swept 15 model and engine pairs in one pass. On 12 of them, an over-long Responses request came back as a bare data line. I captured it as HTTP 200 on two models. Codex showed only a disconnect for it. On the other 3, Loom and FLM, the same route answered not found as a bare data line too. On 13 of the 15, a streamed Messages tool call starts at block 1. Open pull request 4334, by its code, numbers that call from 0, and I wrote a code test for that on its branch.",
     },
     {
         "id": "08_mcp",
@@ -142,6 +152,7 @@ SPOKEN = [
     ("HRX", "H R X"),
     ("Qwen3 0.6B", "Kwen 3, zero point 6 B"),
     ("Qwen3 4B", "Kwen 3, 4 B"),
+    ("20 thousand", "twenty thousand"),
     ("Qwen4 35B A3B", "Kwen 4, 35 B, A 3 B"),
     ("SD Turbo", "S D Turbo"),
     ("MCP", "M C P"),

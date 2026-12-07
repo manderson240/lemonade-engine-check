@@ -92,10 +92,57 @@ def to_task(problem: dict) -> dict:
     }
 
 
-def load_problems() -> dict:
+def load_problems(dataset: str = "humaneval") -> dict:
+    if dataset == "mbpp":
+        from evalplus.data import get_mbpp_plus  # optional dependency
+
+        return get_mbpp_plus()
     from evalplus.data import get_human_eval_plus  # optional dependency
 
     return get_human_eval_plus()
+
+
+MBPP_INSTRUCTION = (
+    "Write this Python function, named `{entry}`. Submit the full module with submit_code: any "
+    "imports, helper functions, and the function itself. It must pass the example below.\n\n{text}"
+)
+
+# The prompt's own example assert. An `a == b` assert is split so a failure reports what the
+# function returned against what was expected; any other assert runs as written.
+MBPP_BODY = """
+import ast, math, unittest
+import solution
+
+
+class Examples(unittest.TestCase):
+    def test_prompt_example(self):
+        self.assertTrue(callable(getattr(solution, ENTRY, None)), ENTRY + " is not defined")
+        g = dict(vars(solution))
+        g["math"] = math
+        for ex in EXAMPLES:
+            test = ast.parse(ex).body[0].test
+            if isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq):
+                side = lambda n: eval(compile(ast.Expression(n), "<example>", "eval"), g)
+                self.assertEqual(side(test.left), side(test.comparators[0]), "example failed: " + ex)
+            else:
+                exec(compile(ex, "<example>", "exec"), g)
+"""
+
+
+def mbpp_examples(prompt: str) -> list[str]:
+    return [ln.strip() for ln in prompt.splitlines() if ln.strip().startswith("assert ")]
+
+
+def mbpp_task(problem: dict) -> dict:
+    text = problem["prompt"].strip().strip('"').strip()
+    header = (
+        f"ENTRY = {problem['entry_point']!r}\nEXAMPLES = {mbpp_examples(problem['prompt'])!r}\n"
+    )
+    return {
+        "id": problem["task_id"],
+        "prompt": MBPP_INSTRUCTION.format(entry=problem["entry_point"], text=text),
+        "visible_tests": header + MBPP_BODY,
+    }
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -114,6 +161,7 @@ def main(argv: list[str] | None = None) -> None:
         default="40-163",
         help="task numbers, inclusive: 0-39 is calibration, 40-163 the pre-registered eval set",
     )
+    ap.add_argument("--dataset", default="humaneval", choices=["humaneval", "mbpp"])
     ap.add_argument("--max-steps", type=int, default=4)
     ap.add_argument("--max-cloud-calls", type=int, default=2)
     ap.add_argument("--outdir", default="results/humaneval")
@@ -136,9 +184,11 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = ap.parse_args(argv)
 
-    problems = list(load_problems().values())
-    lo, hi = (int(x) for x in args.range.split("-"))
-    problems = [p for p in problems if lo <= int(p["task_id"].split("/")[1]) <= hi]
+    problems = list(load_problems(args.dataset).values())
+    make_task = mbpp_task if args.dataset == "mbpp" else to_task
+    if args.dataset == "humaneval":  # MBPP+ is all evaluation tasks (EVAL.md, 2026-12-06)
+        lo, hi = (int(x) for x in args.range.split("-"))
+        problems = [p for p in problems if lo <= int(p["task_id"].split("/")[1]) <= hi]
     out = Path(args.outdir) / args.arm
     out.mkdir(parents=True, exist_ok=True)
     steps_f = (out / "steps.jsonl").open("w")
@@ -156,6 +206,7 @@ def main(argv: list[str] | None = None) -> None:
         json.dumps(
             {
                 "arm": args.arm,
+                "dataset": args.dataset,
                 "router": args.router,
                 "server": args.server,
                 "tasks": len(problems),
@@ -189,7 +240,7 @@ def main(argv: list[str] | None = None) -> None:
             repair_replay=args.repair_replay,
         )
         for n, prob in enumerate(problems, 1):
-            run = agent.solve(to_task(prob), log)
+            run = agent.solve(make_task(prob), log)
             # An empty solution scores as a failure in EvalPlus, which is what it is.
             first_f.write(
                 json.dumps({"task_id": prob["task_id"], "solution": run.first_code or ""}) + "\n"
@@ -235,7 +286,7 @@ def main(argv: list[str] | None = None) -> None:
         f.close()
     print(
         f"\nscore with: uv run --no-project --python 3.12 --with evalplus evalplus.evaluate "
-        f"--dataset humaneval --samples {out}/samples_final.jsonl  (and samples_first.jsonl)"
+        f"--dataset {args.dataset} --samples {out}/samples_final.jsonl  (and samples_first.jsonl)"
     )
 
 

@@ -188,3 +188,39 @@ router, range, harness and grading, the same server release (50.3 for every othe
 records its own server version; if that is 50.5, the result is reported with that note, not
 compared as if both ran on 50.3. Results seen when this was written: B (both repeats), C (both
 repeats), and D through task 54 of 124. A has produced nothing.
+
+## Amendment, 2026-12-06 23:05 ET, before any model run on MBPP+
+
+HumanEval+ gave 124 evaluation tasks, so the B against C interval is about 5 to 6 points wide.
+To narrow it I add MBPP+, which this plan already listed (378 tasks, EvalPlus 0.2.0 dataset,
+`MbppPlus-v0.2.0.jsonl`). No model has run on any MBPP+ task when this is written.
+
+- Task set: all 378 MBPP+ tasks are evaluation tasks. Nothing is calibrated on them. Every
+  setting is the HumanEval+ one: temperature 0.2, at most 2048 tokens per reply, at most 4
+  steps per task, thinking off, no JSON report call, the same AST guard and sandbox.
+- Prompt: the MBPP+ prompt (task sentence and one example assert), with the function name
+  stated. Visible tests: that one example assert, run in the sandbox. The hidden base and plus
+  tests never reach the model.
+- Arms, in this order: B-strong-r1 (local Qwen4-35B-A3B on llama.cpp Vulkan, 0 cloud calls),
+  C-cloud-r1 (ollama deepseek-v4.1-flash:cloud), then B-strong-r2 and C-cloud-r2 if time
+  allows before the submission. Every run that finishes is reported. No run is dropped or
+  repeated because of its score. A run stopped by the deadline is reported as unfinished and
+  is not scored.
+- Server: Lemonade 2026.50.5 through lemond direct (:13315), not the 2026.50.3 of the
+  HumanEval+ arms. The two benchmarks are reported separately, never pooled into one score.
+- Score: the final EvalPlus plus result (base and plus tests both pass), graded by
+  `evalplus.evaluate --dataset mbpp`. pass@1 on the first turn is reported next to it.
+- Test: exact McNemar on the paired final results, B-r1 against C-r1 (and r2 against r2),
+  with the 95% interval of the difference in points. No threshold is set: this measures the
+  gap, it does not test a claim that local wins.
+- Harness control before any model run: the canonical solutions through the same visible
+  test and guard, reported as the ceiling and the guard's false positive rate on MBPP+.
+
+## Withdrawal, 2026-12-06 23:40 ET, before any model run on MBPP+
+
+The MBPP+ amendment above is withdrawn. No model has run on any MBPP+ task. Reason: MBPP+
+measures how well a model writes code, local against cloud. It does not test what this tool
+claims, which is whether a check verdict predicts that a coding agent works on a model and
+engine pair. The harness support and its no model control (`results/mbpp/control/control.json`:
+378 of 378 visible examples pass, the guard blocks 5 of 378 canonical solutions) stay in the repo
+for anyone who wants to run it.

@@ -1,0 +1,40 @@
+{
+ "pair": "4b-vulkan",
+ "harness": "codex",
+ "model": "Qwen3-4B-GGUF",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "lemonade launch codex -m Qwen3-4B-GGUF --agent-args exec --skip-git-repo-check -s read-only --json 'How many .txt files are in the current directory? Use a shell command to check, then answer with the number.'",
+ "seconds": 58.3,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "ctx_size": 32768,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "recipe_options_after": {
+  "ctx_size": 16384,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "failed",
+ "exit": 0,
+ "shell_commands": [],
+ "final_text": "The commands to count `.txt` files are failing due to environment constraints. However, based on typical scenarios, if no `.txt` files exist in the current directory, the count would be **0**. \n\n**Answer:** 0",
+ "answer_says_3": false,
+ "raw_file": "results/published/harness-study/runs/4b-vulkan-codex.raw.txt",
+ "server_log": [
+  "2026-12-06 23:22:17.555 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:22:47.594 [Info] (Process) 0.32.432.887 I slot print_timing: id  0 | task 0 | prompt eval time =    4499.36 ms /  8162 tokens (    0.55 ms per token,  1814.04 tokens per second)",
+  "2026-12-06 23:22:47.596 [Info] (Process) 0.32.434.247 I slot      release: id  0 | task 0 | stop processing: n_tokens = 9445, truncated = 0",
+  "2026-12-06 23:22:47.726 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:22:56.071 [Info] (Process) 0.40.909.347 I slot print_timing: id  0 | task 1288 | prompt eval time =     494.27 ms /   597 tokens (    0.83 ms per token,  1207.85 tokens per second)",
+  "2026-12-06 23:22:56.071 [Info] (Process) 0.40.909.756 I slot      release: id  0 | task 1288 | stop processing: n_tokens = 10403, truncated = 0",
+  "2026-12-06 23:22:56.101 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:23:05.298 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:23:05.305 [Info] (Process) 125.17.426.655 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 321, t_last = 449967994569",
+  "2026-12-06 23:23:05.454 [Info] (Process) 125.17.575.610 I slot print_timing: id  0 | task 1261 | prompt eval time =      89.06 ms /   347 tokens (    0.26 ms per token,  3896.12 tokens per second)",
+  "2026-12-06 23:23:05.454 [Info] (Process) 125.17.575.981 I slot      release: id  0 | task 1261 | stop processing: n_tokens = 380, truncated = 0"
+ ],
+ "run_at": "2026-12-06T23:22:06"
+}

@@ -1,0 +1,7 @@
+4b-loom    codex     failed   exit=1 shell=0 three=False 6.7s
+4b-loom    pi        worked   exit=0 shell=1 three=True 7.3s
+4b-loom    opencode  worked   exit=0 shell=1 three=True 61.7s
+0.6b       codex     failed   exit=1 shell=0 three=False 6.5s
+0.6b       pi        worked   exit=0 shell=1 three=True 3.0s
+0.6b       opencode  worked   exit=0 shell=1 three=True 6.9s
+exit=0

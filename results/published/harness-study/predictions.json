@@ -1,0 +1,141 @@
+{
+ "written_at": "2026-12-06T23:18:39",
+ "note": "Written before any harness ran on these pairs (story 1 AC 3). Derived only from check statuses by enginecheck.harnesses.agents.",
+ "pairs": {
+  "Qwen3-4B-GGUF on llamacpp:vulkan": {
+   "source": "results/published/harness-study/check/verdicts.json",
+   "agents": {
+    "codex": {
+     "api": "/v1/responses",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "claude code": {
+     "api": "/v1/messages",
+     "status": "not ready",
+     "failed": [
+      "messages_stream"
+     ],
+     "unknown": []
+    },
+    "pi": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "opencode": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "hermes agent": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    }
+   }
+  },
+  "Qwen3-4B-Loom on loom:hrx": {
+   "source": "results/published/harness-study/check/verdicts.json",
+   "agents": {
+    "codex": {
+     "api": "/v1/responses",
+     "status": "not ready",
+     "failed": [
+      "responses_api",
+      "responses_stream"
+     ],
+     "unknown": []
+    },
+    "claude code": {
+     "api": "/v1/messages",
+     "status": "not ready",
+     "failed": [
+      "messages_stream"
+     ],
+     "unknown": []
+    },
+    "pi": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "opencode": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "hermes agent": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    }
+   }
+  },
+  "Qwen3-0.6B-GGUF on llamacpp:vulkan (ctx 8192)": {
+   "source": "results/published/harness-shapes-qwen3-0.6b-2026.50.5.json",
+   "agents": {
+    "codex": {
+     "api": "/v1/responses",
+     "status": "not ready",
+     "failed": [
+      "harness_request"
+     ],
+     "unknown": [
+      "responses_stream"
+     ]
+    },
+    "claude code": {
+     "api": "/v1/messages",
+     "status": "not ready",
+     "failed": [
+      "harness_request"
+     ],
+     "unknown": [
+      "messages_stream"
+     ]
+    },
+    "pi": {
+     "api": "/v1/chat/completions",
+     "status": "not ready",
+     "failed": [
+      "harness_request"
+     ],
+     "unknown": [
+      "tool_call_stream",
+      "tool_roundtrip"
+     ]
+    },
+    "opencode": {
+     "api": "/v1/chat/completions",
+     "status": "not ready",
+     "failed": [
+      "harness_request"
+     ],
+     "unknown": [
+      "tool_call_stream",
+      "tool_roundtrip"
+     ]
+    },
+    "hermes agent": {
+     "api": "/v1/chat/completions",
+     "status": "not ready",
+     "failed": [
+      "harness_request"
+     ],
+     "unknown": [
+      "tool_call_stream",
+      "tool_roundtrip"
+     ]
+    }
+   }
+  }
+ }
+}

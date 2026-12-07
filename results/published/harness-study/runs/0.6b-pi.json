@@ -1,0 +1,40 @@
+{
+ "pair": "0.6b",
+ "harness": "pi",
+ "model": "Qwen3-0.6B-GGUF",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "pi -p --mode json --no-session --provider Lemonade --model Qwen3-0.6B-GGUF How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 3.0,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "ctx_size": 8192,
+  "llamacpp_args": "--min-p 0.0 --repeat-penalty 1.0 --temp 0.6 --top-k 20 --top-p 0.95 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "recipe_options_after": {
+  "ctx_size": 8192,
+  "llamacpp_args": "--min-p 0.0 --repeat-penalty 1.0 --temp 0.6 --top-k 20 --top-p 0.95 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "worked",
+ "exit": 0,
+ "shell_commands": [
+  "ls -r *.txt | wc -l"
+ ],
+ "final_text": "There are 3 .txt files in the current directory.",
+ "answer_says_3": true,
+ "raw_file": "results/published/harness-study/runs/0.6b-pi.raw.txt",
+ "server_log": [
+  "2026-12-06 23:33:18.003 [Info] (Process) 135.30.125.062 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 338, t_last = 450645369110",
+  "2026-12-06 23:33:18.013 [Error] (Process) 135.30.135.182 E srv    send_error: task id = 1454, error: request (8218 tokens) exceeds the available context size (8192 tokens), try increasing it",
+  "2026-12-06 23:33:18.013 [Info] (Process) 135.30.135.186 I slot      release: id  0 | task 1454 | stop processing: n_tokens = 338, truncated = 0",
+  "2026-12-06 23:33:18.014 [Error] (StreamingProxy) Backend returned error: 400: {\"error\":{\"code\":400,\"message\":\"request (8218 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8218,\"n_ctx\":8192}}",
+  "2026-12-06 23:33:18.640 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:33:18.646 [Info] (Process) 135.30.767.983 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 338, t_last = 450645427139",
+  "2026-12-06 23:33:20.924 [Info] (Process) 135.33.046.298 I slot print_timing: id  0 | task 1457 | prompt eval time =     121.43 ms /  1359 tokens (    0.09 ms per token, 11191.45 tokens per second)",
+  "2026-12-06 23:33:20.929 [Info] (Process) 135.33.050.506 I slot      release: id  0 | task 1457 | stop processing: n_tokens = 1884, truncated = 0",
+  "2026-12-06 23:33:20.961 [Info] (Server) POST /api/v1/chat/completions - Streaming"
+ ],
+ "run_at": "2026-12-06T23:31:48"
+}

@@ -1,0 +1,51 @@
+{
+ "pair": "4b-vulkan",
+ "harness": "opencode",
+ "model": "Qwen3-4B-GGUF",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "opencode run --format json --dir ~/dev/lemonade-engine-check/build/harness-scratch/harness-t64b5a6j/work -m lemonade/Qwen3-4B-GGUF How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 64.1,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "ctx_size": 32768,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "recipe_options_after": {
+  "ctx_size": 32768,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "worked",
+ "exit": 0,
+ "shell_commands": [
+  "ls -1 *.txt | wc -l"
+ ],
+ "final_text": "3",
+ "answer_says_3": true,
+ "raw_file": "results/published/harness-study/runs/4b-vulkan-opencode.raw.txt",
+ "server_log": [
+  "2026-12-06 23:29:31.055 [Info] (Process) 0.30.051.461 I slot print_timing: id  0 | task 963 | prompt eval time =      32.23 ms /    15 tokens (    2.15 ms per token,   465.35 tokens per second)",
+  "2026-12-06 23:29:31.055 [Info] (Process) 0.30.051.596 I slot      release: id  0 | task 963 | stop processing: n_tokens = 1862, truncated = 0",
+  "2026-12-06 23:29:32.280 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:29:32.284 [Info] (Process) 0.31.280.047 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1862, t_last = 450418468918",
+  "2026-12-06 23:29:32.777 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:29:36.991 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:29:36.998 [Info] (Process) 131.49.119.974 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 149, t_last = 450379802518",
+  "2026-12-06 23:29:37.135 [Info] (Process) 131.49.257.123 I slot print_timing: id  0 | task 1346 | prompt eval time =      85.75 ms /   405 tokens (    0.21 ms per token,  4723.14 tokens per second)",
+  "2026-12-06 23:29:37.136 [Info] (Process) 131.49.258.070 I slot      release: id  0 | task 1346 | stop processing: n_tokens = 413, truncated = 0",
+  "2026-12-06 23:29:47.172 [Info] (Process) 0.46.168.803 I slot print_timing: id  0 | task 1093 | prompt eval time =     237.19 ms /   550 tokens (    0.43 ms per token,  2318.82 tokens per second)",
+  "2026-12-06 23:29:47.172 [Info] (Process) 0.46.168.872 I slot      release: id  0 | task 1093 | stop processing: n_tokens = 1566, truncated = 0",
+  "2026-12-06 23:29:47.172 [Info] (Process) 0.46.168.903 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 1566, t_last = 450434586194",
+  "2026-12-06 23:29:55.809 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:29:55.811 [Info] (Process) 132.07.933.293 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 413, t_last = 450424550023",
+  "2026-12-06 23:29:55.943 [Info] (Process) 132.08.064.055 I slot print_timing: id  0 | task 1353 | prompt eval time =      53.51 ms /   135 tokens (    0.40 ms per token,  2522.75 tokens per second)",
+  "2026-12-06 23:29:55.943 [Info] (Process) 132.08.064.513 I slot      release: id  0 | task 1353 | stop processing: n_tokens = 250, truncated = 0",
+  "2026-12-06 23:29:56.435 [Info] (Process) 49.53.270.627 I slot      release: id  0 | task 84 | stop processing: n_tokens = 169, truncated = 0",
+  "2026-12-06 23:30:10.434 [Info] (Process) 1.09.430.376 I slot print_timing: id  0 | task 1111 | prompt eval time =    3652.51 ms /  7243 tokens (    0.50 ms per token,  1983.02 tokens per second)",
+  "2026-12-06 23:30:10.434 [Info] (Process) 1.09.430.678 I slot      release: id  0 | task 1111 | stop processing: n_tokens = 8249, truncated = 0",
+  "2026-12-06 23:30:32.390 [Info] (Server) POST /api/v1/chat/completions - Streaming"
+ ],
+ "run_at": "2026-12-06T23:29:00"
+}

@@ -1,0 +1,47 @@
+{
+ "pair": "4b-vulkan",
+ "harness": "codex",
+ "model": "Qwen3-4B-GGUF",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "lemonade launch codex -m Qwen3-4B-GGUF --agent-args exec --skip-git-repo-check -s read-only --json 'How many .txt files are in the current directory? Use a shell command to check, then answer with the number.'",
+ "seconds": 66.2,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "ctx_size": 32768,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "recipe_options_after": {
+  "ctx_size": 16384,
+  "llamacpp_args": "--temp 0.6 --top-p 0.85 --top-k 20 --min-p 0.0 --repeat-penalty 1.0 --parallel 1",
+  "llamacpp_backend": "vulkan"
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "failed",
+ "exit": 0,
+ "shell_commands": [
+  "/bin/bash -lc \"find . -maxdepth 1 -type f -name \\\"*.txt\\\" -printf '.' | wc -c\"",
+  "/bin/bash -lc 'ls -1 *.txt | wc -l'"
+ ],
+ "final_text": "The command to count `.txt` files in the current directory could not be executed due to sandboxing restrictions. The error `bwrap: Creating new namespace failed` indicates the environment limits namespace operations, preventing standard file-counting commands from running. \n\n**Answer:**  \nThe count of `.txt` files in the current directory cannot be determined in this environment due to sandbox restrictions. Please check the environment's permissions or try a different approach if possible.",
+ "answer_says_3": false,
+ "raw_file": "results/published/harness-study/runs/4b-vulkan-codex.raw.txt",
+ "server_log": [
+  "2026-12-06 23:25:57.175 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:25:57.184 [Info] (Process) 45.54.019.536 I slot      release: id  0 | task 72 | stop processing: n_tokens = 13, truncated = 0",
+  "2026-12-06 23:26:01.587 [Info] (Process) 0.07.324.243 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 1.00, t =   4.39 s / 1867.42 tokens per second",
+  "2026-12-06 23:26:07.069 [Info] (Process) 46.03.904.446 I slot      release: id  0 | task 74 | stop processing: n_tokens = 42, truncated = 0",
+  "2026-12-06 23:26:14.479 [Info] (Process) 0.20.216.767 I slot print_timing: id  0 | task 0 | prompt eval time =    4829.46 ms /  8232 tokens (    0.59 ms per token,  1704.54 tokens per second)",
+  "2026-12-06 23:26:14.480 [Info] (Process) 0.20.217.288 I slot      release: id  0 | task 0 | stop processing: n_tokens = 8838, truncated = 0",
+  "2026-12-06 23:26:15.359 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:26:15.359 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:26:45.059 [Info] (Process) 0.50.796.135 I slot print_timing: id  0 | task 612 | prompt eval time =     166.98 ms /    77 tokens (    2.17 ms per token,   461.13 tokens per second)",
+  "2026-12-06 23:26:45.060 [Info] (Process) 0.50.797.067 I slot      release: id  0 | task 612 | stop processing: n_tokens = 9787, truncated = 0",
+  "2026-12-06 23:26:45.137 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:26:47.589 [Info] (Process) 0.39.761.371 I slot print_timing: id  0 | task 0 | prompt eval time =     311.52 ms /   376 tokens (    0.83 ms per token,  1206.97 tokens per second)",
+  "2026-12-06 23:26:47.589 [Info] (Process) 0.39.761.551 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1215, truncated = 0",
+  "2026-12-06 23:26:48.644 [Info] (Process) 46.45.479.452 I slot      release: id  0 | task 76 | stop processing: n_tokens = 42, truncated = 0",
+  "2026-12-06 23:26:48.692 [Info] (Process) 46.45.527.035 I slot      release: id  0 | task 78 | stop processing: n_tokens = 42, truncated = 0"
+ ],
+ "run_at": "2026-12-06T23:25:45"
+}

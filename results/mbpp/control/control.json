@@ -1,0 +1,39 @@
+{
+  "tasks": 378,
+  "guard_blocked_canonical": 5,
+  "guard_blocked": [
+    {
+      "task_id": "Mbpp/124",
+      "violations": [
+        "line 2: import: cmath is not on the allowlist"
+      ]
+    },
+    {
+      "task_id": "Mbpp/252",
+      "violations": [
+        "line 2: import: cmath is not on the allowlist"
+      ]
+    },
+    {
+      "task_id": "Mbpp/590",
+      "violations": [
+        "line 2: import: cmath is not on the allowlist"
+      ]
+    },
+    {
+      "task_id": "Mbpp/596",
+      "violations": [
+        "line 2: import: sys is not on the allowlist"
+      ]
+    },
+    {
+      "task_id": "Mbpp/644",
+      "violations": [
+        "line 3: name: input is not allowed",
+        "line 3: name: input is not allowed"
+      ]
+    }
+  ],
+  "visible_failed_canonical": 0,
+  "visible_failed": []
+}

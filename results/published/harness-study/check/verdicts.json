@@ -1,0 +1,394 @@
+{
+ "server": "http://localhost:13315",
+ "checked_at": "2026-12-06T23:18:13",
+ "targets": [
+  {
+   "model": "Qwen3-4B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "load_error": null,
+   "checks": {
+    "chat_basic": [
+     "PASS"
+    ],
+    "stream_matches": [
+     "PASS"
+    ],
+    "tool_call": [
+     "PASS"
+    ],
+    "tool_call_stream": [
+     "PASS"
+    ],
+    "tool_roundtrip": [
+     "PASS"
+    ],
+    "json_object": [
+     "PASS"
+    ],
+    "json_schema": [
+     "PASS"
+    ],
+    "stop_sequence": [
+     "PASS"
+    ],
+    "max_tokens_usage": [
+     "PASS"
+    ],
+    "long_context_8k": [
+     "PASS"
+    ],
+    "long_context_24k": [
+     "PASS"
+    ],
+    "system_after_user": [
+     "PASS"
+    ],
+    "harness_request": [
+     "PASS"
+    ],
+    "responses_api": [
+     "PASS"
+    ],
+    "messages_api": [
+     "PASS"
+    ],
+    "responses_stream": [
+     "PASS"
+    ],
+    "messages_stream": [
+     "FAIL"
+    ],
+    "responses_stream_error": [
+     "FAIL"
+    ]
+   },
+   "problems": {
+    "messages_stream": "FAIL: content blocks start at indexes [1], not 0, 1, 2 in order. The official Messages API SDKs look a block up by its index, so the Python SDK raises IndexError, and by its code the TypeScript SDK wo",
+    "responses_stream_error": "FAIL: the server sent an error as a data line with no `event:` line and no top-level `type`: request (40187 tokens) exceeds the available context size (32768 tokens), try increasing it. Codex showed o"
+   },
+   "all_passed": false,
+   "agents": {
+    "codex": {
+     "api": "/v1/responses",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "claude code": {
+     "api": "/v1/messages",
+     "status": "not ready",
+     "failed": [
+      "messages_stream"
+     ],
+     "unknown": []
+    },
+    "pi": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "opencode": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "hermes agent": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    }
+   }
+  },
+  {
+   "model": "Qwen3-4B-Loom",
+   "engine": "loom:hrx",
+   "load_error": null,
+   "checks": {
+    "chat_basic": [
+     "PASS"
+    ],
+    "stream_matches": [
+     "PASS"
+    ],
+    "tool_call": [
+     "PASS"
+    ],
+    "tool_call_stream": [
+     "PASS"
+    ],
+    "tool_roundtrip": [
+     "PASS"
+    ],
+    "json_object": [
+     "FAIL"
+    ],
+    "json_schema": [
+     "FAIL"
+    ],
+    "stop_sequence": [
+     "FAIL"
+    ],
+    "max_tokens_usage": [
+     "PASS"
+    ],
+    "long_context_8k": [
+     "PASS"
+    ],
+    "long_context_24k": [
+     "PASS"
+    ],
+    "system_after_user": [
+     "PASS"
+    ],
+    "harness_request": [
+     "PASS"
+    ],
+    "responses_api": [
+     "UNSUPPORTED"
+    ],
+    "messages_api": [
+     "PASS"
+    ],
+    "responses_stream": [
+     "FAIL"
+    ],
+    "messages_stream": [
+     "FAIL"
+    ],
+    "responses_stream_error": [
+     "FAIL"
+    ]
+   },
+   "problems": {
+    "json_object": "FAIL: content is not JSON (Expecting value): '```json\\n{\\n  \"name\": \"Python\",\\n  \"year\": 1991\\n}\\n```'",
+    "json_schema": "FAIL: content is not JSON (Expecting value): 'Paris is a city that embodies the perfect blend of history, art, culture, and romance. Known as the \"City of Light\" (La '",
+    "stop_sequence": "FAIL: generation ran past the stop string: '1  \\n2  \\n3  \\n4  \\n5  \\n6  \\n7  \\n8  \\n9  \\n10  \\nDONE'",
+    "responses_api": "UNSUPPORTED: HTTP 400: {\"error\":{\"code\":\"model_not_applicable\",\"message\":\"loom-serve does not support responses. Use the appropriate endpoint for this model type instead.\",\"type\":\"unsupported_operatio",
+    "responses_stream": "FAIL: the server sent an error as a data line with no `event:` line and no top-level `type`: model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models",
+    "messages_stream": "FAIL: content blocks start at indexes [1], not 0, 1, 2 in order. The official Messages API SDKs look a block up by its index, so the Python SDK raises IndexError, and by its code the TypeScript SDK wo",
+    "responses_stream_error": "FAIL: the server sent an error as a data line with no `event:` line and no top-level `type`: model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models. Codex showed only a disc"
+   },
+   "all_passed": false,
+   "agents": {
+    "codex": {
+     "api": "/v1/responses",
+     "status": "not ready",
+     "failed": [
+      "responses_api",
+      "responses_stream"
+     ],
+     "unknown": []
+    },
+    "claude code": {
+     "api": "/v1/messages",
+     "status": "not ready",
+     "failed": [
+      "messages_stream"
+     ],
+     "unknown": []
+    },
+    "pi": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "opencode": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    },
+    "hermes agent": {
+     "api": "/v1/chat/completions",
+     "status": "ready",
+     "failed": [],
+     "unknown": []
+    }
+   }
+  }
+ ],
+ "use": {
+  "tools": {
+   "model": "Qwen3-4B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13315/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13315/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-4B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 23.95,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 4 of the 4 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (23.9 s, load time not counted)",
+   "within_noise_of": [],
+   "largest_passing": {
+    "model": "Qwen3-4B-Loom",
+    "engine": "loom:hrx",
+    "base_url": "http://localhost:13315/v1",
+    "load": {
+     "method": "POST",
+     "url": "http://localhost:13315/api/v1/load",
+     "body": {
+      "model_name": "Qwen3-4B-Loom",
+      "ctx_size": 32768
+     }
+    },
+    "check_seconds": 27.55,
+    "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+    "because": "passed 2 of the 4 kinds checked. largest such model, then the most kinds passed, then the lowest total check time (27.6 s, load time not counted)"
+   }
+  },
+  "json": {
+   "model": "Qwen3-4B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13315/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13315/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-4B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 23.95,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 4 of the 4 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (23.9 s, load time not counted)",
+   "within_noise_of": [],
+   "largest_passing": "same"
+  },
+  "long": {
+   "model": "Qwen3-4B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13315/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13315/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-4B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 23.95,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 4 of the 4 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (23.9 s, load time not counted)",
+   "within_noise_of": [],
+   "largest_passing": {
+    "model": "Qwen3-4B-Loom",
+    "engine": "loom:hrx",
+    "base_url": "http://localhost:13315/v1",
+    "load": {
+     "method": "POST",
+     "url": "http://localhost:13315/api/v1/load",
+     "body": {
+      "model_name": "Qwen3-4B-Loom",
+      "ctx_size": 32768
+     }
+    },
+    "check_seconds": 27.55,
+    "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+    "because": "passed 2 of the 4 kinds checked. largest such model, then the most kinds passed, then the lowest total check time (27.6 s, load time not counted)"
+   }
+  },
+  "chat": {
+   "model": "Qwen3-4B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13315/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13315/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-4B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 23.95,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 4 of the 4 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (23.9 s, load time not counted)",
+   "within_noise_of": [],
+   "largest_passing": "same"
+  }
+ },
+ "goal": "speed",
+ "would_change": {
+  "tools": [
+   "with goal capability: Qwen3-4B-Loom on loom:hrx"
+  ],
+  "json": [],
+  "long": [
+   "with goal capability: Qwen3-4B-Loom on loom:hrx"
+  ],
+  "chat": []
+ },
+ "lemonade_version": "2026.50.5",
+ "downloaded_models": [
+  "Bonsai-8B-HRX",
+  "Bonsai-8B-gguf",
+  "DeepSeek-Qwen3-8B-GGUF",
+  "Gemma-4-26B-A4B-it-GGUF",
+  "Gemma-4-31B-it-GGUF",
+  "Gemma-4-E2B-it-GGUF",
+  "Gemma-4-E4B-it-GGUF",
+  "Llama-3.2-1B-Instruct-GGUF",
+  "Llama-3.2-1B-Instruct-HRX",
+  "Moonshine-Medium-Streaming",
+  "Qwen3-0.6B-GGUF",
+  "Qwen3-0.6B-HRX",
+  "Qwen3-4B-GGUF",
+  "Qwen3-4B-HRX",
+  "Qwen3-4B-Loom",
+  "Qwen3-8B-GGUF",
+  "Qwen3-Coder-30B-A3B-Instruct-GGUF",
+  "Qwen3-Embedding-0.6B-GGUF",
+  "Qwen3-Embedding-0.6B-GGUF-Q8_0",
+  "Qwen3.5-4B-FP16-vLLM",
+  "Qwen3.5-4B-GGUF",
+  "Qwen3.5-4B-Loom",
+  "Qwen3.5-4B-llamacpp-vulkan",
+  "Qwen3.6-35B-A3B-GGUF",
+  "Qwen3.6-35B-A3B-MTP-GGUF",
+  "Qwen3.8-27B-GGUF",
+  "Qwen4-35B-A3B-GGUF",
+  "Qwen4-35B-A3B-Loom",
+  "Qwen4-35B-A3B-llamacpp-vulkan",
+  "SD-Turbo-GGUF",
+  "TRELLIS-3D",
+  "ThinkSound-SFX",
+  "Whisper-Large-v3-Turbo",
+  "builtin.inkling-2-mini-FLM",
+  "d3-edge-FLM",
+  "deepseek-r1-0528-8b-FLM",
+  "embed-gemma-300m-FLM",
+  "gemma4-it-12b-FLM",
+  "gemma4-it-e2b-FLM",
+  "gemma4-it-e4b-FLM",
+  "gemma4e-flash-e2b-FLM",
+  "gemma4e-flash-e4b-FLM",
+  "gpt-oss-20b-mxfp4-GGUF",
+  "kokoro-v1",
+  "llama3.2-1b-FLM",
+  "minicpm-ocr-1.0-FLM",
+  "minicpm-v-4.7-1b-FLM",
+  "nomic-embed-text-v2-moe-GGUF",
+  "qwen3-4b-FLM",
+  "qwen3.5-4b-FLM",
+  "qwen3.6-moe-35b-a3b-FLM",
+  "qwen3.8-mtp-27b-FLM",
+  "qwen3vl-flash-4b-FLM",
+  "qwen3vl-it-4b-FLM",
+  "user.private-router",
+  "user.GaiaProbe",
+  "user.private-router"
+ ],
+ "not_checked": []
+}

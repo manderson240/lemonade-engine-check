@@ -15,17 +15,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-from evalplus.data import get_human_eval_plus
+from evalplus.data import get_human_eval_plus, get_mbpp_plus
 
 
-def grade(samples: Path) -> dict:
+def grade(samples: Path, dataset: str = "humaneval") -> dict:
     ran = [json.loads(line) for line in samples.read_text().splitlines() if line.strip()]
     ids = {r["task_id"] for r in ran}
     padded = samples.with_name(samples.stem + ".padded.jsonl")
     with padded.open("w") as f:
         for r in ran:
             f.write(json.dumps(r) + "\n")
-        for tid in get_human_eval_plus():
+        for tid in get_mbpp_plus() if dataset == "mbpp" else get_human_eval_plus():
             if tid not in ids:
                 f.write(json.dumps({"task_id": tid, "solution": ""}) + "\n")
     subprocess.run(
@@ -34,7 +34,7 @@ def grade(samples: Path) -> dict:
             "-m",
             "evalplus.evaluate",
             "--dataset",
-            "humaneval",
+            dataset,
             "--samples",
             str(padded),
             "--i-just-wanna-run",
@@ -48,7 +48,9 @@ def grade(samples: Path) -> dict:
         row = results[tid][0]
         base += row["base_status"] == "pass"
         plus += row["base_status"] == "pass" and row["plus_status"] == "pass"
-    expected = {"humaneval-cal": 40, "humaneval-eval": 124}.get(samples.parent.parent.name)
+    expected = {"humaneval-cal": 40, "humaneval-eval": 124, "mbpp-eval": 378}.get(
+        samples.parent.parent.name
+    )
     if expected and len(ids) != expected:
         print(
             f"WARNING {samples}: {len(ids)} tasks graded, the split has {expected}", file=sys.stderr
@@ -58,9 +60,13 @@ def grade(samples: Path) -> dict:
 
 def main() -> None:
     arm = Path(sys.argv[1])
-    out = {}
+    meta = arm / "meta.json"
+    dataset = (
+        json.loads(meta.read_text()).get("dataset", "humaneval") if meta.is_file() else "humaneval"
+    )
+    out = {"dataset": dataset}
     for kind in ("first", "final"):
-        out[kind] = grade(arm / f"samples_{kind}.jsonl")
+        out[kind] = grade(arm / f"samples_{kind}.jsonl", dataset)
     (arm / "grade.json").write_text(json.dumps(out, indent=2) + "\n")
     print(arm.name, json.dumps(out))
 

@@ -151,6 +151,19 @@ class CheckEndToEnd(unittest.TestCase):
         self.assertIn("FAIL", v["targets"][0]["checks"]["tool_call_stream"])
         self.assertIsNotNone(v["use"]["chat"])
 
+    def test_engines_filter_keeps_only_matching_engines(self):
+        _, _, err = self._run(set(), run=False, engines="vulkan")
+        planned = [ln for ln in err.splitlines() if ln.startswith("   ") and "Small" in ln]
+        self.assertTrue(planned)
+        self.assertTrue(all("vulkan" in ln for ln in planned), planned)
+
+    def test_harness_readiness_is_unknown_without_the_large_request(self):
+        # harness_request only runs with --full, so no harness may be called ready without it.
+        _, out, _ = self._run(set())
+        agents = json.loads(out)["targets"][0]["agents"]
+        self.assertEqual({a["status"] for a in agents.values()}, {"unknown"})
+        self.assertIn("harness_request", agents["pi"]["unknown"])
+
     def test_larger_models_are_named_with_the_flag_that_checks_them(self):
         _, _, err = self._run(set(), run=False, models="")
         self.assertIn("1 downloaded model is larger than --max-gb 8 (up to 38 GB)", err)

@@ -1,0 +1,39 @@
+{
+ "pair": "4b-loom",
+ "harness": "codex",
+ "model": "Qwen3-4B-Loom",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "codex -c model_providers.lemonade={ name='Lemonade', base_url='http://127.0.0.1:13305/v1', wire_api='responses', env_key='OPENAI_API_KEY', requires_openai_auth=false, supports_websockets=false } -c model_provider=\"lemonade\" -c show_raw_agent_reasoning=true -c web_search=\"disabled\" -c analytics.enabled=false -c feedback.enabled=false -m Qwen3-4B-Loom exec --skip-git-repo-check -s read-only --json How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 6.7,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "loom_args": ""
+ },
+ "recipe_options_after": {
+  "loom_args": ""
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "failed",
+ "exit": 1,
+ "shell_commands": [],
+ "final_text": "",
+ "answer_says_3": false,
+ "raw_file": "results/published/harness-study/runs/4b-loom-codex.raw.txt",
+ "server_log": [
+  "2026-12-06 23:31:53.301 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:31:53.303 [Error] (StreamingProxy) Backend returned error: 404: {\"error\":{\"message\":\"model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models\",\"code\":\"model_not_found\",\"type\":\"loom_route_error\"}}",
+  "2026-12-06 23:31:53.538 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:31:53.540 [Error] (StreamingProxy) Backend returned error: 404: {\"error\":{\"message\":\"model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models\",\"code\":\"model_not_found\",\"type\":\"loom_route_error\"}}",
+  "2026-12-06 23:31:53.622 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:31:53.625 [Info] (Process) 134.05.746.876 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 448, t_last = 450508483920",
+  "2026-12-06 23:31:53.685 [Info] (Process) 134.05.806.680 I slot print_timing: id  0 | task 1375 | prompt eval time =      30.68 ms /   329 tokens (    0.09 ms per token, 10721.85 tokens per second)",
+  "2026-12-06 23:31:53.685 [Info] (Process) 134.05.807.344 I slot      release: id  0 | task 1375 | stop processing: n_tokens = 362, truncated = 0",
+  "2026-12-06 23:31:53.922 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:31:53.924 [Error] (StreamingProxy) Backend returned error: 404: {\"error\":{\"message\":\"model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models\",\"code\":\"model_not_found\",\"type\":\"loom_route_error\"}}",
+  "2026-12-06 23:31:54.685 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:31:54.688 [Error] (StreamingProxy) Backend returned error: 404: {\"error\":{\"message\":\"model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models\",\"code\":\"model_not_found\",\"type\":\"loom_route_error\"}}",
+  "2026-12-06 23:31:56.331 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 23:31:56.333 [Error] (StreamingProxy) Backend returned error: 404: {\"error\":{\"message\":\"model 'Qwen3-4B-Loom' was not found. List available model IDs with GET /v1/models\",\"code\":\"model_not_found\",\"type\":\"loom_route_error\"}}"
+ ],
+ "run_at": "2026-12-06T23:31:48"
+}

@@ -202,6 +202,27 @@ Routing the agent through a small NPU model first solved 96 with cloud help and 
 model passed the visible tests, and too many of those answers failed the hidden ones. All arms,
 times and the reason: [Coding agent evaluation in full](docs/DETAILS.md#coding-agent-evaluation).
 
+## Which coding agent will work on which pair
+
+The checker turns its results into a ready or not ready call per agent harness, from the API each
+one speaks (Codex `/v1/responses`, Claude Code `/v1/messages`, pi, opencode and Hermes Agent
+`/v1/chat/completions`). I committed its calls for three pairs, then ran Codex, pi and opencode on
+each pair with the same small shell task:
+
+| Pair | Codex | pi | opencode |
+|---|---|---|---|
+| Qwen3-4B, llama.cpp Vulkan, ctx 32768 | ready, worked | ready, worked | ready, worked |
+| Qwen3-4B, Loom, ctx 32768 | not ready, failed | ready, worked | ready, worked |
+| Qwen3-0.6B, llama.cpp Vulkan, ctx 8192 | not ready, failed | not ready, worked | not ready, worked |
+
+On the two pairs tested after I fixed my setup on the first one, 4 of 6 calls held. On Loom, Codex
+failed for the reason the checker gave: Loom does not serve the Responses route. On Qwen3-0.6B,
+Codex sent a request of 8218 tokens into an 8192 context. The two misses are pi and opencode on Qwen3-0.6B: the
+large request check sends about 20k tokens, and on this small task they used at most 1884 and 7513,
+so pi fit easily and opencode fit with 679 tokens to spare. Every cell,
+its raw output, the server log, the two failed setup attempts and what was not run:
+[AGREEMENT.md](results/published/harness-study/AGREEMENT.md).
+
 ## Every modality on one Lemonade server
 
 `enginecheck media` checks each kind of model Lemonade serves with a round trip that a program
@@ -222,6 +243,9 @@ scores: [details](docs/DETAILS.md#every-modality-how-each-check-scores).
 | image to text | Qwen3.5-4B-GGUF (llamacpp), Qwen3.5-4B-Loom (loom) | llamacpp, loom | FAIL, said "Apple" for the apple but also said apple for the blank control | [media.jsonl](results/published/media/image_to_text/media.jsonl) |
 | sound generation | ThinkSound-SFX | thinksound | PASS, asked 5 s, got 5.0 s | [audio.wav](results/published/media/audio_generate/audio.wav), [console](results/published/media/audio_generate.console.txt) |
 | 3D | TRELLIS-3D | trellis | PASS, 1 mesh in a 4448176 byte GLB | [model.glb](results/published/media/model3d_generate/model.glb), [console](results/published/media/model3d_generate.console.txt) |
+| chat, tool calls and agent APIs | Qwen3-4B, and Qwen3-0.6B on HRX | llamacpp (CPU, ROCm, Vulkan), llamacpp-hrx, loom, flm | per check and pair, see the grid | [engine grid](results/published/engine-matrix-lemonade-2026.50.5.grid.md), [report page](results/published/engine-matrix-lemonade-2026.50.5/report.html) |
+| decision (classification) | d3-edge-FLM is downloaded | flm | UNKNOWN, not run. No check exists for it yet, and loading it would displace the NPU model another client is using | none |
+| reranking | no reranker is downloaded | llamacpp | UNKNOWN, not run | none |
 
 The blank control is what makes the image to text check mean something: two of the three vision
 models answered apple for both pictures, and only Gemma-4-E2B-it-GGUF passed.

@@ -1,0 +1,33 @@
+{
+ "pair": "4b-loom",
+ "harness": "pi",
+ "model": "Qwen3-4B-Loom",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "command": "pi -p --mode json --no-session --provider Lemonade --model Qwen3-4B-Loom How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "seconds": 7.3,
+ "cap_s": 300,
+ "recipe_options_before": {
+  "loom_args": ""
+ },
+ "recipe_options_after": {
+  "loom_args": ""
+ },
+ "endpoint": "http://127.0.0.1:13305/v1 (the router users hit; the checks ran against lemond http://localhost:13315)",
+ "outcome": "worked",
+ "exit": 0,
+ "shell_commands": [
+  "find . -type f -name \"*.txt\" | wc -l"
+ ],
+ "final_text": "There are 3 .txt files in the current directory.",
+ "answer_says_3": true,
+ "raw_file": "results/published/harness-study/runs/4b-loom-pi.raw.txt",
+ "server_log": [
+  "2026-12-06 23:32:00.358 [Info] (Server) POST /api/v1/chat/completions - Streaming",
+  "2026-12-06 23:32:01.003 [Info] (Server) POST /api/v1/chat/completions - 200 OK",
+  "2026-12-06 23:32:01.006 [Info] (Process) 134.13.127.732 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 362, t_last = 450561099296",
+  "2026-12-06 23:32:01.066 [Info] (Process) 134.13.187.735 I slot print_timing: id  0 | task 1382 | prompt eval time =      30.05 ms /   319 tokens (    0.09 ms per token, 10615.29 tokens per second)",
+  "2026-12-06 23:32:01.066 [Info] (Process) 134.13.187.785 I slot      release: id  0 | task 1382 | stop processing: n_tokens = 352, truncated = 0",
+  "2026-12-06 23:32:06.346 [Info] (Server) POST /api/v1/chat/completions - Streaming"
+ ],
+ "run_at": "2026-12-06T23:31:48"
+}

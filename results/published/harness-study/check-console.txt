@@ -1,0 +1,63 @@
+2 model and engine pairs to check on http://localhost:13315:
+   Qwen3-4B-GGUF                            llamacpp:vulkan
+   Qwen3-4B-Loom                            loom:hrx
+
+== llamacpp:vulkan  (Qwen3-4B-GGUF {'ctx_size': 32768, 'llamacpp_backend': 'vulkan'})
+   loaded in 3.5s via /var/cache/lemonade/bin/llamacpp/vulkan/llama-server
+   chat_basic         PASS          0.07s  answered Paris in content
+   stream_matches     PASS          0.16s  12 chunks, finish_reason=stop
+   tool_call          PASS          0.47s  get_weather({"city": "Paris", "unit": "celsius"})
+   tool_call_stream   PASS          0.38s  get_weather({"city": "Paris", "unit": "celsius"})
+   tool_roundtrip     PASS          0.67s  final answer quotes the tool result
+   json_object        PASS          0.38s  valid JSON object
+   json_schema        PASS          1.38s  matches the schema
+   stop_sequence      PASS          0.17s  stopped before 6
+   max_tokens_usage   PASS          0.46s  32 tokens, finish_reason=length
+   long_context_8k    PASS          3.64s  recalled the passcode at 6741 prompt tokens
+   long_context_24k   PASS         16.17s  recalled the passcode at 20148 prompt tokens
+   system_after_user  PASS          1.14s  accepted, answered Paris
+   harness_request    PASS         17.84s  get_weather({"city": "Paris", "unit": "celsius"}) among 21 tools in a 77 KB request
+   responses_api      PASS          2.27s  get_weather({"city": "Paris", "unit": "celsius"})
+   messages_api       PASS          2.26s  get_weather({"city": "Paris", "unit": "celsius"})
+   responses_stream   PASS          1.56s  get_weather({"city": "Paris", "unit": "celsius"})
+   messages_stream    FAIL          1.82s  content blocks start at indexes [1], not 0, 1, 2 in order. The official Messages API SDKs 
+   responses_stream_error FAIL          0.04s  the server sent an error as a data line with no `event:` line and no top-level `type`: req
+
+== loom:hrx  (Qwen3-4B-Loom {'ctx_size': 32768})
+   loaded in 4.7s via /var/cache/lemonade/bin/loom/releases/v0.3.0/loom-serve
+   chat_basic         PASS          0.94s  answered Paris in content
+   stream_matches     PASS          0.11s  6 chunks, finish_reason=stop
+   tool_call          PASS          0.26s  get_weather({"city": "Paris"})
+   tool_call_stream   PASS          0.24s  get_weather({"city": "Paris"})
+   tool_roundtrip     PASS          1.08s  final answer quotes the tool result
+   json_object        FAIL          0.23s  content is not JSON (Expecting value): '```json\n{\n  "name": "Python",\n  "year": 1991\n}
+   json_schema        FAIL          8.86s  content is not JSON (Expecting value): 'Paris is a city that embodies the perfect blend of
+   stop_sequence      FAIL          0.19s  generation ran past the stop string: '1  \n2  \n3  \n4  \n5  \n6  \n7  \n8  \n9  \n10  \nD
+   max_tokens_usage   PASS          0.59s  32 tokens, finish_reason=length
+   long_context_8k    PASS          3.16s  recalled the passcode at 6729 prompt tokens
+   long_context_24k   PASS         11.89s  recalled the passcode at 20154 prompt tokens
+   system_after_user  PASS          0.06s  accepted, answered Paris
+   harness_request    PASS         12.58s  get_weather({"city": "Paris", "unit": "celsius"}) among 21 tools in a 77 KB request
+   responses_api      UNSUPPORTED   0.00s  HTTP 400: {"error":{"code":"model_not_applicable","message":"loom-serve does not support r
+   messages_api       PASS          2.77s  get_weather({"city": "Paris", "unit": "celsius"})
+   responses_stream   FAIL          0.00s  the server sent an error as a data line with no `event:` line and no top-level `type`: mod
+   messages_stream    FAIL          1.74s  content blocks start at indexes [1], not 0, 1, 2 in order. The official Messages API SDKs 
+   responses_stream_error FAIL          0.01s  the server sent an error as a data line with no `event:` line and no top-level `type`: mod
+
+Goal: speed
+Use for each kind of request (pick; largest that passed):
+   tools  Qwen3-4B-GGUF on llamacpp:vulkan; largest passing: Qwen3-4B-Loom on loom:hrx
+          would change: with goal capability: Qwen3-4B-Loom on loom:hrx
+   json   Qwen3-4B-GGUF on llamacpp:vulkan; largest passing: the same
+   long   Qwen3-4B-GGUF on llamacpp:vulkan; largest passing: Qwen3-4B-Loom on loom:hrx
+          would change: with goal capability: Qwen3-4B-Loom on loom:hrx
+   chat   Qwen3-4B-GGUF on llamacpp:vulkan; largest passing: the same
+   why: passed 4 of the 4 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (23.9 s, load time not counted)
+   The checks test what the server returns (tool calls, JSON, streaming), not how well the model answers. The first pick is the smallest model that passed, for speed. A coding agent usually wants the largest one that passed. Check your larger models too.
+Which coding agent should work on each pair (from the checks above):
+   Qwen3-4B-GGUF on llamacpp:vulkan: ready: codex, pi, opencode, hermes agent; claude code not ready (messages_stream)
+   Qwen3-4B-Loom on loom:hrx: ready: pi, opencode, hermes agent; codex not ready (responses_api, responses_stream); claude code not ready (messages_stream)
+
+Report: results/published/harness-study/check/report.html   Raw results: results/published/harness-study/check/results.jsonl
+Router policy: enginecheck fleet results/published/harness-study/check/results.jsonl --server http://localhost:13315
+exit=0

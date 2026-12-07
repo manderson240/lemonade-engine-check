@@ -1,0 +1,4 @@
+{
+ "hermes agent": "not run: Hermes Agent runs from its own home folder, here the home of a live bot, so any run writes there",
+ "claude code": "predicted only: no headless runs of this harness (a standing rule of this project)"
+}
