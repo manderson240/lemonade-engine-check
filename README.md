@@ -11,6 +11,9 @@ Vulkan and HRX, Loom, and FastFlowLM on the NPU), so the same checks run on ever
 *The report from one run on my machine ([`report.html`](results/published/try-it-latest/report.html)):
 one card per engine with the pick for tools, JSON and chat, and which client works on each pair.*
 
+Demo video, 3 minutes 47 seconds: [docs/demo.mp4](docs/demo.mp4), with captions in
+[docs/demo.srt](docs/demo.srt). The voice, art and captions were made on the same Lemonade server it tests.
+
 ## Try it
 
 You need a running Lemonade server and [uv](https://docs.astral.sh/uv/). I have tested it on Linux
