@@ -165,3 +165,26 @@ python3 -c 'from enginecheck.report import html_page, load_rows, summarize
 files = [f"results/published/engine-matrix-{m}-lemonade-2026.50.5.jsonl" for m in ("qwen3-4b", "qwen3.5-4b", "qwen4")]
 print(html_page(summarize(load_rows(files)), "Lemonade engine matrix, 2026.50.5"))' > /tmp/matrix.html
 ```
+
+## Every script, and what it produced
+
+The scripts that touch a server were run once, in this order, and their outputs are committed.
+The ones marked offline read committed files only and are safe to rerun.
+
+| Script | What it did | Output |
+|---|---|---|
+| `calibrate.sh` | calibration on HumanEval/0 to 39, never the eval split | `results/humaneval-cal/` |
+| `eval.sh`, `defer_a_small.sh` | the pre-registered HumanEval+ eval and its 2026-12-05 amendment (EVAL.md) | `results/humaneval-eval/` |
+| `grade.py`, `paired_stats.py` | grading and the paired test, offline | `grade.json`, `paired_stats.txt` |
+| `eval_mbpp.sh` | the MBPP+ harness, withdrawn before any model ran (EVAL.md), no model control only | `results/mbpp/control/control.json` |
+| `upgrade_after_eval.sh`, `matrix_after_upgrade.sh`, `check_qwen4.sh` | the 2026.50.5 upgrade, then the engine matrix | `results/published/engine-matrix-*` |
+| `bench_alone.sh` | `lemonade bench` with one model resident at a time | `results/published/bench-*` |
+| `build_ready.sh`, `route_probe.sh` | compile the fleet, validate every route, build the Embeddable bundle | `results/published/READY-50.5.md` |
+| `mcp_sdk_client.py`, `mcp_sdk_client_2026.py` | the official MCP SDK against `enginecheck mcp` | `results/published/mcp-sdk-2.3.0.txt` |
+| `harness_runs.py`, `scrub_harness_study.py` | the agent harness study and its path scrub | `results/published/harness-study/` |
+| `cold_open.sh`, `demo.sh` | offline replays of committed runs for the demo | none |
+| `render_pages.py`, `render_sweep.py` | offline, rebuild the report pages | `results/published/*/report.html` |
+| `fetch_sources.sh` | GitHub facts the docs cite | `results/published/external-sources.json` |
+| `make_video.py` | the demo video, narrated and captioned on Lemonade | `build/video/` |
+| `guard_blocks.py` | offline, what the AST guard blocked in the eval | `results/humaneval-eval/guard-blocks.md` |
+| `prose_gate.py` | the writing gate for every public text file | none |

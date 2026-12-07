@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .checks import CHECKS, FAIL, PASS, UNSUPPORTED
 from .report_css import CSS
-from .report_view import agent_strip, hero
+from .report_view import KINDS, _measured, agent_strip, hero
 
 
 def load_rows(paths: list[str]) -> list[dict]:
@@ -283,15 +283,8 @@ def _pair(u: dict) -> str:
     return f"{u['model']} on {u['engine']}"
 
 
-def _measured(c: dict) -> bool:
-    """PASS and FAIL are evidence. ERROR and unsupported cells were not measured."""
-    return c["pass"] + c["fail"] > 0
-
-
 def _kind_measured(summary: dict, kind: str) -> bool:
     """True when any cell of any check behind this request kind was measured."""
-    from .fleet import KINDS  # fleet imports this module
-
     names = KINDS.get(kind)
     if names is None:
         return True

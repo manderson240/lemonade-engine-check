@@ -33,87 +33,11 @@ import time
 from pathlib import Path
 
 from .checks import PASS
-from .client import LemonadeClient, ServerError, default_server, safe_console
+from .client import LemonadeClient, ServerError, default_server, loaded_models, safe_console
 from .discover import LLM_RECIPES
 from .report import load_rows
-from .story_gates import (
-    ALL_PASSED as ALL_PASSED,
-)
-from .story_gates import (
-    CITED as CITED,
-)
-from .story_gates import (
-    CLAUSE as CLAUSE,
-)
-from .story_gates import (
-    COUNT as COUNT,
-)
-from .story_gates import (
-    COUNT_ALONE as COUNT_ALONE,
-)
-from .story_gates import (
-    EVERY_PAIR as EVERY_PAIR,
-)
-from .story_gates import (
-    FAILED as FAILED,
-)
-from .story_gates import (
-    MONTHS as MONTHS,
-)
-from .story_gates import (
-    NEGATED as NEGATED,
-)
-from .story_gates import (
-    NUM as NUM,
-)
-from .story_gates import (
-    PRONOUN as PRONOUN,
-)
-from .story_gates import (
-    WORDS as WORDS,
-)
-from .story_gates import (
-    _about as _about,
-)
-from .story_gates import (
-    _digits as _digits,
-)
-from .story_gates import (
-    _labels as _labels,
-)
-from .story_gates import (
-    _mentions as _mentions,
-)
-from .story_gates import (
-    _named as _named,
-)
-from .story_gates import (
-    _status as _status,
-)
-from .story_gates import (
-    _who as _who,
-)
-from .story_gates import (
-    facts as facts,
-)
-from .story_gates import (
-    false_claims as false_claims,
-)
-from .story_gates import (
-    grade as grade,
-)
-from .story_gates import (
-    known_numbers as known_numbers,
-)
-from .story_gates import (
-    numbers as numbers,
-)
-from .story_gates import (
-    uncited as uncited,
-)
-from .story_gates import (
-    unknown as unknown,
-)
+from .story_gates import facts, grade, known_numbers
+from .story_gates import unknown as unknown  # re-exported for callers of story.unknown
 
 SCHEMA = {
     "type": "object",
@@ -150,15 +74,11 @@ def writers(rows: list[dict]) -> list[dict]:
     return [{k: x for k, x in w.items() if k != "ok"} for w in seen.values() if w["ok"]]
 
 
-def _loaded(client: LemonadeClient) -> list[dict]:
-    return client.health().get("all_models_loaded") or []
-
-
 def preloaded(client: LemonadeClient, covered: set[str]) -> list[dict]:
     """Models already loaded on an engine no writer covers. Used as loaded, never touched."""
     recipes = {e.split(":")[0] for e in covered}
     out = []
-    for m in _loaded(client):
+    for m in loaded_models(client):
         name, recipe = m.get("model_name") or "", m.get("recipe")
         if not name or not recipe or not _local(name, recipe) or m.get("type") not in (None, "llm"):
             continue
@@ -213,7 +133,7 @@ def write_one(
     }
     try:
         if not w.get("already_loaded"):
-            if any(m.get("model_name") == w["model"] for m in _loaded(client)):
+            if any(m.get("model_name") == w["model"] for m in loaded_models(client)):
                 return {
                     **out,
                     "verdict": "SKIPPED",

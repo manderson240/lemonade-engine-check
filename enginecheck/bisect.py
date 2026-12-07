@@ -23,7 +23,7 @@ import os
 from pathlib import Path
 
 from .checks import FAIL, PASS, run_check
-from .client import LemonadeClient, ServerError, default_server
+from .client import LemonadeClient, ServerError, default_server, loaded_models
 
 ENGINE = "engine: fails every time on the engine process Lemonade started, same launch flags"
 LEMONADE = (
@@ -79,13 +79,9 @@ class Direct(LemonadeClient):
         return super()._request(method, path, payload, timeout)
 
 
-def _loaded(client: LemonadeClient) -> list[dict]:
-    return client.health().get("all_models_loaded") or []
-
-
 def backend(client: LemonadeClient, model: str) -> dict | None:
     """The process Lemonade started for this model, from its documented health fields."""
-    for m in _loaded(client):
+    for m in loaded_models(client):
         if m.get("model_name") == model and m.get("backend_url"):
             return {
                 "backend_url": m["backend_url"],
@@ -130,7 +126,7 @@ def bisect_one(client: LemonadeClient, f: dict, samples: int = SAMPLES) -> dict:
     out = {**f}
     if not f.get("control"):
         return {**out, "verdict": "ERROR: no check passed for this pair, so there is no control"}
-    if any(m.get("model_name") == f["model"] for m in _loaded(client)):
+    if any(m.get("model_name") == f["model"] for m in loaded_models(client)):
         return {
             **out,
             "verdict": "ERROR: this model is already loaded, possibly by someone else; "

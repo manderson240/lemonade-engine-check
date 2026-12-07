@@ -1,0 +1,38 @@
+{
+ "fetched_at": "2026-12-06T23:59:59-05:00",
+ "items": [
+  {
+   "created_at": "2026-12-02T15:58:26Z",
+   "is_pr": true,
+   "number": 4334,
+   "repo": "lemonade-sdk/lemonade",
+   "state": "open",
+   "url": "https://github.com/lemonade-sdk/lemonade/pull/4334"
+  },
+  {
+   "created_at": "2026-12-01T21:38:09Z",
+   "is_pr": false,
+   "number": 4327,
+   "repo": "lemonade-sdk/lemonade",
+   "state": "open",
+   "url": "https://github.com/lemonade-sdk/lemonade/issues/4327"
+  },
+  {
+   "created_at": "2026-12-04T22:30:39Z",
+   "is_pr": false,
+   "number": 20180,
+   "repo": "ollama/ollama",
+   "state": "open",
+   "url": "https://github.com/ollama/ollama/issues/20180"
+  },
+  {
+   "created_at": "2026-12-04T22:44:49Z",
+   "is_pr": true,
+   "number": 20183,
+   "repo": "ollama/ollama",
+   "state": "open",
+   "url": "https://github.com/ollama/ollama/pull/20183"
+  }
+ ],
+ "note": "Reduced offline on 2026-12-07 to the fields fetch_sources.sh now records (no titles or bodies). Values unchanged."
+}

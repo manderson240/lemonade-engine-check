@@ -31,13 +31,8 @@ from pathlib import Path
 from ._vendor.amd_router_validator.validate import validate as amd_validate
 from .client import LemonadeClient
 from .report import load_rows, summarize
+from .report_view import KINDS
 
-KINDS = {
-    "tools": ("tool_call", "tool_call_stream", "tool_roundtrip"),
-    "json": ("json_object", "json_schema"),
-    "long": ("long_context_8k", "long_context_24k"),
-    "chat": ("chat_basic", "stream_matches", "stop_sequence", "max_tokens_usage"),
-}
 LONG_CHARS = 16000  # about 4000 tokens: above this, use an engine that passed long context
 CONSENT_DENIED = {"metadata": {"key": "consent", "equals": "denied"}}
 STREAK_CAP = 3  # the harness sends min(streak, STREAK_CAP) as a string

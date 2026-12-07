@@ -11,15 +11,22 @@ import statistics
 # Which checks answer "will this kind of client work on this pair?". A group is green when every
 # measured check in it passed, red when any failed, and grey when none of them was measured.
 # Every check in CHECKS belongs to exactly one group.
+# KINDS are the request kinds the router picks for (fleet.py), and the report groups reuse them.
+KINDS = {
+    "tools": ("tool_call", "tool_call_stream", "tool_roundtrip"),
+    "json": ("json_object", "json_schema"),
+    "long": ("long_context_8k", "long_context_24k"),
+    "chat": ("chat_basic", "stream_matches", "stop_sequence", "max_tokens_usage"),
+}
 AGENT_GROUPS: dict[str, tuple[str, ...]] = {
-    "Chat": ("chat_basic", "stream_matches", "stop_sequence", "max_tokens_usage"),
-    "Tools": ("tool_call", "tool_call_stream", "tool_roundtrip"),
-    "JSON": ("json_object", "json_schema"),
+    "Chat": KINDS["chat"],
+    "Tools": KINDS["tools"],
+    "JSON": KINDS["json"],
     "Agent requests": ("system_after_user", "harness_request"),
     "Responses": ("responses_api", "responses_stream"),
     "Responses errors": ("responses_stream_error",),
     "Messages": ("messages_api", "messages_stream"),
-    "Long context": ("long_context_8k", "long_context_24k"),
+    "Long context": KINDS["long"],
 }
 
 # What a group asks, for groups whose name does not say it.
@@ -33,6 +40,7 @@ _WORD = {"pass": "works", "fail": "fails", "none": "not run"}
 
 
 def _measured(c: dict) -> bool:
+    """PASS and FAIL are evidence. ERROR and unsupported cells were not measured."""
     return c["pass"] + c["fail"] > 0
 
 

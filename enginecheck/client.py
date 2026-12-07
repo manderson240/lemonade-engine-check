@@ -223,3 +223,8 @@ class LemonadeClient:
         res.total_s = time.perf_counter() - t0
         res.tool_calls = [calls[i] for i in sorted(calls)]
         return res
+
+
+def loaded_models(client: LemonadeClient) -> list[dict]:
+    """The models Lemonade has loaded now, from its documented health fields."""
+    return client.health().get("all_models_loaded") or []
