@@ -492,7 +492,7 @@ skipped 11 NPU models that were not loaded and 8 more downloaded models (`--all`
 
 ## What I measured on one Strix Halo machine
 
-- **Local matched cloud, after up to 4 agent steps.** Through Lemonade, Qwen4-35B-A3B on llama.cpp
+- **Local scored the same as cloud, after up to 4 agent steps.** Through Lemonade, Qwen4-35B-A3B on llama.cpp
   Vulkan solved 113 and 112 of 124 HumanEval+ tasks over two runs, the same as the cloud model I routed
   through Lemonade. On the first try it solved fewer: 107 and 110, against 112 and 112 for cloud.
 - **Lemonade shows which engine each model is ready on.** Qwen3-4B passes every agent check I could

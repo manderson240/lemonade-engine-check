@@ -17,7 +17,7 @@ Demo video, 3 minutes 47 seconds: [docs/demo.mp4](https://github.com/manderson24
 ## Try it
 
 You need a running Lemonade server and [uv](https://docs.astral.sh/uv/). I have tested it on Linux
-only.
+only. If your shell then cannot find `enginecheck`, run `uv tool update-shell` and open a new shell.
 
 ```
 uv tool install git+https://github.com/manderson240/lemonade-engine-check   # install
@@ -36,7 +36,7 @@ run as a live page in your browser. More commands and options:
 Everything below ran on one AMD Ryzen AI Max+ 395 (Strix Halo, 128 GB) through official Lemonade
 releases, and each item links to the committed evidence.
 
-**Local matched cloud on a coding benchmark.** Through Lemonade 2026.50.3, a local Qwen4-35B-A3B
+**Local scored the same as cloud on a coding benchmark.** Through Lemonade 2026.50.3, a local Qwen4-35B-A3B
 on llama.cpp Vulkan solved 113 and 112 of 124 HumanEval+ tasks and the cloud model
 `deepseek-v4.1-flash` solved 113 and 112, two runs each, with zero cloud calls allowed for the
 local runs. Paired on the same tasks, the difference is 0 points with a 95% interval of 5 to 6
@@ -58,15 +58,18 @@ shell task:
 
 The first pair was my setup control, so it is not an independent test. On the other two, 4 of 6
 calls held: both ready calls worked, and Codex failed on both pairs where it was called not ready.
-On Loom, Codex failed for the reason the checker gave: Loom does not serve the Responses route. On
+On Loom, Codex failed on the route the checker flagged: Loom answered its Responses requests with
+"model not found". On
 Qwen3-0.6B, Codex sent a request of 8218 tokens into an 8192 context. The two misses were cautious:
 pi and opencode on Qwen3-0.6B were called not ready and worked, because the large request check
 sends about 20k tokens, and on this small task they used at most 1884 and 7513. Every cell, the
 server log and what was not run: [AGREEMENT.md](results/published/harness-study/AGREEMENT.md).
 
 **One server, every engine, the same checks.** One Lemonade server loaded Qwen3-4B on llama.cpp
-CPU, ROCm and Vulkan, on Loom and on FastFlowLM on the NPU, and Qwen3-0.6B on llama.cpp HRX, and
-the same suite ran on every pair. The same model passes on one engine and fails on another, and
+CPU, ROCm and Vulkan, on Loom and on FastFlowLM on the NPU
+([report](results/published/engine-matrix-lemonade-2026.50.5/report.html)), and Qwen3-0.6B on
+llama.cpp HRX ([report](results/published/try-it-latest/report.html)), and the same suite ran on
+every pair. The same model passes on one engine and fails on another, and
 because Lemonade reports the engine process behind each model, `enginecheck bisect` can tell which
 layer to fix ([how](docs/DETAILS.md#which-layer-to-fix)).
 
