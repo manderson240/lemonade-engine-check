@@ -1,0 +1,46 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-0.6B-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "note": "model was already loaded by another client; nothing was loaded or unloaded",
+ "checked_at": "2026-12-06T11:21:25",
+ "checks": {
+  "system_after_user": {
+   "check": "system_after_user",
+   "status": "PASS",
+   "detail": "accepted, answered 'France'",
+   "seconds": 0.026632838998921216,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": "France"
+  },
+  "harness_request": {
+   "check": "harness_request",
+   "status": "UNSUPPORTED",
+   "detail": "HTTP 400: {\"error\":{\"code\":\"context_length_exceeded\",\"details\":{\"backend\":\"llama-server\",\"response\":{\"error\":{\"code\":400,\"message\":\"request (20324 tokens) exceeds the available context size (8192 tokens), try i",
+   "seconds": 0.0,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": ""
+  },
+  "responses_api": {
+   "check": "responses_api",
+   "status": "PASS",
+   "detail": "get_weather({\"city\": \"Paris\"})",
+   "seconds": 0.6109279749798588,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": "[{\"arguments\": \"{\\\"city\\\": \\\"Paris\\\"}\", \"call_id\": \"call_l3UGTDCxrcYBQFsTm2HBv9SOxCDiaJ3o\", \"id\": \"fc_l3UGTDCxrcYBQFsTm2HBv9SOxCDiaJ3o\", \"name\": \"get_weather\", \"status\": \"completed\", \"type\": \"function_call\"}]"
+  },
+  "messages_api": {
+   "check": "messages_api",
+   "status": "PASS",
+   "detail": "get_weather({\"city\": \"Paris\", \"unit\": \"celsius\"})",
+   "seconds": 0.8098528090049513,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": "[{\"id\": \"cyESV4u27zX1mRwm4EvN040jWBV4fCa0\", \"input\": {\"city\": \"Paris\", \"unit\": \"celsius\"}, \"name\": \"get_weather\", \"type\": \"tool_use\"}]"
+  }
+ }
+}

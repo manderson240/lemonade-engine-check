@@ -1,0 +1,44 @@
+{
+  "tasks": 164,
+  "guard_blocked_canonical": 3,
+  "guard_blocked": [
+    {
+      "task_id": "HumanEval/39",
+      "violations": [
+        "line 19: import: random is not on the allowlist"
+      ]
+    },
+    {
+      "task_id": "HumanEval/160",
+      "violations": [
+        "line 33: call: eval() is not allowed"
+      ]
+    },
+    {
+      "task_id": "HumanEval/162",
+      "violations": [
+        "line 11: import: hashlib is not on the allowlist"
+      ]
+    }
+  ],
+  "examples_skipped": {
+    "HumanEval/47": [
+      1
+    ],
+    "HumanEval/65": [
+      0,
+      1
+    ],
+    "HumanEval/113": [
+      0,
+      1
+    ],
+    "HumanEval/116": [
+      0,
+      1,
+      2
+    ]
+  },
+  "visible_doctests_failed_canonical": 0,
+  "visible_failed": []
+}

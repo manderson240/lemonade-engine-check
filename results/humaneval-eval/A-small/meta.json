@@ -1,0 +1,15 @@
+{
+  "arm": "A-small",
+  "router": "user.Qwen3.5-4B-flm-npu",
+  "server": "http://localhost:13315",
+  "tasks": 124,
+  "max_steps": 4,
+  "max_cloud_calls": 0,
+  "enable_thinking": false,
+  "repair_replay": false,
+  "report": false,
+  "transport": "gaia",
+  "idle_w_before": 42.1,
+  "energy_note": "on device only (amdgpu power1_average); cloud not measured",
+  "started": "2026-12-05T05:24:09"
+}

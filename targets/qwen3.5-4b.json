@@ -1,0 +1,53 @@
+[
+ {
+  "label": "llamacpp:rocm",
+  "family": "Qwen3.5-4B",
+  "model": "Qwen3.5-4B-GGUF",
+  "load_options": {
+   "llamacpp_backend": "rocm",
+   "ctx_size": 32768
+  }
+ },
+ {
+  "label": "llamacpp:vulkan",
+  "family": "Qwen3.5-4B",
+  "model": "Qwen3.5-4B-GGUF",
+  "load_options": {
+   "llamacpp_backend": "vulkan",
+   "ctx_size": 32768
+  }
+ },
+ {
+  "label": "llamacpp:cpu",
+  "family": "Qwen3.5-4B",
+  "model": "Qwen3.5-4B-GGUF",
+  "load_options": {
+   "llamacpp_backend": "cpu",
+   "ctx_size": 32768
+  }
+ },
+ {
+  "label": "loom:hrx",
+  "family": "Qwen3.5-4B",
+  "model": "Qwen3.5-4B-Loom",
+  "load_options": {
+   "ctx_size": 32768
+  }
+ },
+ {
+  "label": "flm:npu",
+  "family": "Qwen3.5-4B",
+  "model": "qwen3.5-4b-FLM",
+  "load_options": {
+   "ctx_size": 32768
+  }
+ },
+ {
+  "label": "vllm:rocm",
+  "family": "Qwen3.5-4B",
+  "model": "Qwen3.5-4B-FP16-vLLM",
+  "load_options": {
+   "ctx_size": 32768
+  }
+ }
+]

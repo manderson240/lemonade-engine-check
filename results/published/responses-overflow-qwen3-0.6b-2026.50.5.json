@@ -1,0 +1,18 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-0.6B-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "note": "I loaded this model at ctx 8192 on llamacpp vulkan (the same pair as the other 0.6B evidence) for this capture and unloaded it afterwards",
+ "request": {
+  "model": "Qwen3-0.6B-GGUF",
+  "stream": true,
+  "max_output_tokens": 64,
+  "input": "<40000 words, then the weather question>"
+ },
+ "http_status": 200,
+ "raw_stream": [
+  "data: {\"error\":{\"code\":400,\"message\":\"request (40015 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"n_ctx\":8192,\"n_prompt_tokens\":40015,\"status_code\":400,\"type\":\"exceed_context_size_error\"}}",
+  ""
+ ]
+}

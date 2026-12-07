@@ -1,0 +1,12 @@
+   tool_call_stream   PASS          0.08s  get_weather({"city": "Paris"})
+   tool_roundtrip     PASS          0.39s  final answer quotes the tool result
+   json_object        FAIL          0.23s  content is not JSON (Expecting value): '```json\n{\n  "name": "Python",\n  "year": 2001\n}
+   json_schema        PASS          0.77s  matches the schema
+   stop_sequence      PASS          0.19s  stopped before 6
+   max_tokens_usage   PASS          0.25s  32 tokens, finish_reason=length
+negotiated 2025-11-25 enginecheck
+tools ['engine_plan', 'engine_check', 'engine_verdicts']
+plan pairs 4 isError False
+engine_check 12.8s isError False
+   Qwen3-0.6B-HRX llamacpp-hrx:hrx failed: ['json_object']
+use {'tools': {'model': 'Qwen3-0.6B-HRX', 'engine': 'llamacpp-hrx:hrx'}, 'json': None, 'chat': {'model': 'Qwen3-0.6B-HRX', 'engine': 'llamacpp-hrx:hrx'}}

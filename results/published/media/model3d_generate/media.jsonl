@@ -1,0 +1,1 @@
+{"model": "TRELLIS-3D", "target": "trellis", "check": "model3d_generate", "status": "PASS", "seconds": 259.85, "detail": "1 meshes in a 4448176 byte GLB", "notes": [], "with": [], "time": "2026-12-06T08:45:12"}

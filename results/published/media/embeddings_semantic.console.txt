@@ -1,0 +1,9 @@
+embeddings_semantic  PASS           3.75s  nomic-embed-text-v2-moe-GGUF: 768 dims, paraphrase closer in 4 of 4 sets, closest set paraphrase 0.685, unrelated 0.228
+embeddings_semantic  PASS           4.62s  Qwen3-Embedding-0.6B-GGUF: 1024 dims, paraphrase closer in 4 of 4 sets, closest set paraphrase 0.731, unrelated 0.329
+embeddings_semantic  PASS           4.40s  Qwen3-Embedding-0.6B-GGUF-Q8_0: 1024 dims, paraphrase closer in 4 of 4 sets, closest set paraphrase 0.731, unrelated 0.329
+embeddings_semantic: Not tried: 1 NPU model that is not loaded (loading one would evict the NPU's resident model).
+
+embeddings: PASS on nomic-embed-text-v2-moe-GGUF (768 dims), Qwen3-Embedding-0.6B-GGUF (1024 dims), Qwen3-Embedding-0.6B-GGUF-Q8_0 (1024 dims)
+1 of 1 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/embeddings_semantic/media.jsonl

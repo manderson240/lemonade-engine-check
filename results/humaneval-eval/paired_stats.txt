@@ -1,0 +1,4 @@
+B-strong-r1 vs C-cloud-r1: 113 and 113 of 124 solved, 5 only by B-strong-r1, 5 only by C-cloud-r1, exact McNemar p = 1.00, difference +0.0 points, 95% interval -5.0 to +5.0
+B-strong-r2 vs C-cloud-r2: 112 and 112 of 124 solved, 7 only by B-strong-r2, 7 only by C-cloud-r2, exact McNemar p = 1.00, difference +0.0 points, 95% interval -5.9 to +5.9
+B-strong-r1 vs B-strong-r2: 113 and 112 of 124 solved, 4 only by B-strong-r1, 3 only by B-strong-r2, exact McNemar p = 1.00, difference +0.8 points, 95% interval -3.4 to +5.0
+C-cloud-r1 vs C-cloud-r2: 113 and 112 of 124 solved, 1 only by C-cloud-r1, 0 only by C-cloud-r2, exact McNemar p = 1.00, difference +0.8 points, 95% interval -0.8 to +2.4

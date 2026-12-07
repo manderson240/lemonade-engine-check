@@ -1,0 +1,11 @@
+[
+  {
+    "label": "llamacpp:vulkan",
+    "family": "Qwen4-35B-A3B",
+    "model": "Qwen4-35B-A3B-GGUF",
+    "load_options": {
+      "ctx_size": 32768,
+      "llamacpp_backend": "vulkan"
+    }
+  }
+]

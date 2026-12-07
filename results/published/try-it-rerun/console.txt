@@ -1,0 +1,61 @@
+4 model and engine pairs to check on http://localhost:13305:
+   Qwen3-0.6B-GGUF                          llamacpp:cpu
+   Qwen3-0.6B-GGUF                          llamacpp:rocm
+   Qwen3-0.6B-GGUF                          llamacpp:vulkan
+   Qwen3-0.6B-HRX                           llamacpp-hrx:hrx
+
+== llamacpp:cpu  (Qwen3-0.6B-GGUF {'ctx_size': 32768, 'llamacpp_backend': 'cpu'})
+   loaded in 1.8s via /var/cache/lemonade/bin/llamacpp/cpu/llama-server
+   chat_basic         PASS          0.03s  answered Paris in content
+   stream_matches     PASS          0.36s  16 chunks, finish_reason=stop
+   tool_call          ERROR         0.00s  HTTP 502: {"error":{"type":"upstream_unreachable","message":"Server disconnected without s
+   tool_call_stream   PASS          1.08s  get_weather({"city": "Paris"})
+   tool_roundtrip     PASS          1.40s  final answer quotes the tool result
+   json_object        PASS          0.70s  valid JSON object
+   json_schema        PASS          3.72s  matches the schema
+   stop_sequence      PASS          0.38s  stopped before 6
+   max_tokens_usage   PASS          0.82s  32 tokens, finish_reason=length
+
+== llamacpp:rocm  (Qwen3-0.6B-GGUF {'ctx_size': 32768, 'llamacpp_backend': 'rocm'})
+   loaded in 3.8s via /var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server
+   chat_basic         PASS          0.04s  answered Paris in content
+   stream_matches     PASS          0.06s  16 chunks, finish_reason=stop
+   tool_call          PASS          0.10s  get_weather({"city": "Paris"})
+   tool_call_stream   PASS          0.08s  get_weather({"city": "Paris"})
+   tool_roundtrip     PASS          0.17s  final answer quotes the tool result
+   json_object        PASS          0.11s  valid JSON object
+   json_schema        PASS          1.03s  matches the schema
+   stop_sequence      PASS          0.06s  stopped before 6
+   max_tokens_usage   PASS          0.13s  32 tokens, finish_reason=length
+
+== llamacpp:vulkan  (Qwen3-0.6B-GGUF {'ctx_size': 32768, 'llamacpp_backend': 'vulkan'})
+   loaded in 1.8s via /var/cache/lemonade/bin/llamacpp/vulkan/llama-server
+   chat_basic         PASS          2.26s  answered Paris in content
+   stream_matches     PASS          0.06s  16 chunks, finish_reason=stop
+   tool_call          PASS          0.09s  get_weather({"city": "Paris"})
+   tool_call_stream   PASS          0.07s  get_weather({"city": "Paris"})
+   tool_roundtrip     PASS          0.15s  final answer quotes the tool result
+   json_object        PASS          0.10s  valid JSON object
+   json_schema        PASS          3.13s  matches the schema
+   stop_sequence      PASS          0.08s  stopped before 6
+   max_tokens_usage   PASS          0.11s  32 tokens, finish_reason=length
+
+== llamacpp-hrx:hrx  (Qwen3-0.6B-HRX {'ctx_size': 32768})
+   loaded in 19.9s via /var/cache/lemonade/bin/llamacpp-hrx/hrx/bin/llama-server
+   chat_basic         PASS          3.84s  answered Paris in content
+   stream_matches     PASS          0.26s  16 chunks, finish_reason=stop
+   tool_call          PASS          0.23s  get_weather({"city": "Paris"})
+   tool_call_stream   PASS          0.08s  get_weather({"city": "Paris"})
+   tool_roundtrip     PASS          0.36s  final answer quotes the tool result
+   json_object        FAIL          0.30s  content is not JSON (Expecting value): '```json\n{\n  "name": "Python",\n  "year": 2001\n}
+   json_schema        PASS          0.76s  matches the schema
+   stop_sequence      PASS          0.23s  stopped before 6
+   max_tokens_usage   PASS          0.27s  32 tokens, finish_reason=length
+
+Use for each kind of request:
+   tools  Qwen3-0.6B-GGUF on llamacpp:vulkan
+   json   Qwen3-0.6B-GGUF on llamacpp:rocm
+   chat   Qwen3-0.6B-GGUF on llamacpp:rocm
+
+Report: enginecheck-out/report.html   Raw results: enginecheck-out/results.jsonl
+Router policy: enginecheck fleet enginecheck-out/results.jsonl --server http://localhost:13305

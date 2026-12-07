@@ -1,0 +1,14 @@
+{
+  "arm": "C-cloud-r1",
+  "router": "ollama.deepseek-v4.1-flash:cloud",
+  "server": "http://localhost:13315",
+  "tasks": 124,
+  "max_steps": 4,
+  "max_cloud_calls": 1000,
+  "enable_thinking": false,
+  "report": false,
+  "transport": "gaia",
+  "idle_w_before": 86.2,
+  "energy_note": "on device only (amdgpu power1_average); cloud not measured",
+  "started": "2026-12-04T23:06:54"
+}

@@ -1,0 +1,19 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-0.6B-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "note": "model was already loaded by another client; nothing was loaded or unloaded",
+ "request": {
+  "model": "Qwen3-0.6B-GGUF",
+  "stream": true,
+  "max_tokens": 64,
+  "messages": "<40000 words, then the weather question>"
+ },
+ "http_status": 200,
+ "raw_stream": [
+  "event: error",
+  "data: {\"error\":{\"message\":\"request (40015 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"type\":\"invalid_request_error\"},\"type\":\"error\"}",
+  ""
+ ]
+}

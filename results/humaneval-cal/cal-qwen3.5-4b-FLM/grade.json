@@ -1,0 +1,12 @@
+{
+  "first": {
+    "tasks": 40,
+    "base": 27,
+    "plus": 27
+  },
+  "final": {
+    "tasks": 40,
+    "base": 29,
+    "plus": 29
+  }
+}

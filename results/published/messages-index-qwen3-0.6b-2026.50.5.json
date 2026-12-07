@@ -1,0 +1,84 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-0.6B-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "note": "model was already loaded by another client; nothing was loaded or unloaded",
+ "request": {
+  "model": "Qwen3-0.6B-GGUF",
+  "stream": true,
+  "max_tokens": 2048,
+  "messages": [
+   {
+    "role": "user",
+    "content": "What is the weather in Paris? Use the tool."
+   }
+  ],
+  "tools": [
+   {
+    "name": "get_weather",
+    "description": "Get the weather for a city",
+    "input_schema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "city"
+     ]
+    }
+   }
+  ]
+ },
+ "raw_stream": [
+  "event: message_start",
+  "data: {\"message\":{\"content\":[],\"id\":\"chatcmpl-9vft5YDhybzQSJ0H171EYduHrLTZ0gOA\",\"model\":\"Qwen3-0.6B-GGUF\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}},\"type\":\"message_start\"}",
+  "",
+  "event: content_block_start",
+  "data: {\"content_block\":{\"id\":\"MUOmxuca8SwSlAGMaaY3WIgfThwTDGun\",\"input\":{},\"name\":\"get_weather\",\"type\":\"tool_use\"},\"index\":1,\"type\":\"content_block_start\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\"{\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\"city\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\"\\\":\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\" \\\"\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\"Paris\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_delta",
+  "data: {\"delta\":{\"partial_json\":\"\\\"}\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+  "",
+  "event: content_block_stop",
+  "data: {\"index\":1,\"type\":\"content_block_stop\"}",
+  "",
+  "event: message_delta",
+  "data: {\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}",
+  "",
+  "event: message_stop",
+  "data: {\"type\":\"message_stop\"}",
+  ""
+ ],
+ "messages_api_python_sdk": {
+  "version": "1.4.0",
+  "result": "IndexError: list index out of range",
+  "traceback_tail": [
+   "  File \"<sdk>/lib/streaming/_messages.py\", line 471, in accumulate_event",
+   "    content = current_snapshot.content[event.index]",
+   "              ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+   "IndexError: list index out of range"
+  ],
+  "package": "the official Messages API Python SDK"
+ }
+}

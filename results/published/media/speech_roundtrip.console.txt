@@ -1,0 +1,8 @@
+speech_roundtrip     PASS          15.15s  Moonshine-Medium-Streaming: WER 0.14 via kokoro-v1, heard: The quick brown fox jumps over the lazy dog near the quiet 
+speech_roundtrip     PASS           9.75s  Whisper-Large-v3-Turbo: WER 0.14 via kokoro-v1, heard: The quick brown fox jumps over the lazy dog near the quiet
+
+
+speech: PASS on Moonshine-Medium-Streaming (WER 0.14), Whisper-Large-v3-Turbo (WER 0.14)
+1 of 1 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/speech_roundtrip/media.jsonl

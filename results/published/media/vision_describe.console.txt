@@ -1,0 +1,11 @@
+vision_describe      PASS           6.72s  Qwen3.5-4B-GGUF: named 3 of 3 colours, blue square: blue, green square: green, red square: red
+vision_describe      PASS          28.42s  Gemma-4-E2B-it-GGUF: named 3 of 3 colours, blue square: Blue, green square: Green, red square: Red
+vision_describe      PASS          30.79s  Qwen3.5-4B-Loom: named 3 of 3 colours, blue square: blue, green square: green, red square: red
+vision_describe: The guard reported a passing memory spike, so the load waited (Gemma-4-E2B-it-GGUF 20 s, Qwen3.5-4B-Loom 20 s).
+vision_describe: Not tried: 11 NPU models that are not loaded (loading one would evict the NPU's resident model).
+vision_describe: Not tried: 8 more downloaded models (--all tries every model).
+
+vision: PASS on Qwen3.5-4B-GGUF (named 3 of 3 colours), Gemma-4-E2B-it-GGUF (named 3 of 3 colours), Qwen3.5-4B-Loom (named 3 of 3 colours)
+1 of 1 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/vision_describe/media.jsonl

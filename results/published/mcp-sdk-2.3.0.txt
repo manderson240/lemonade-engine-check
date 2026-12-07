@@ -1,0 +1,24 @@
+mcp 2.3.0
+
+=== mode=legacy
+protocol_version 2025-11-25
+tools ['engine_plan', 'engine_check', 'engine_verdicts']
+call isError False text No verdicts yet. Run engine_check first.
+
+=== mode=auto
+protocol_version 2026-07-28
+tools ['engine_plan', 'engine_check', 'engine_verdicts']
+call isError False text No verdicts yet. Run engine_check first.
+
+=== mode=2026-07-28
+protocol_version 2026-07-28
+tools ['engine_plan', 'engine_check', 'engine_verdicts']
+call isError False text No verdicts yet. Run engine_check first.
+
+=== raw 2026-07-28
+{"jsonrpc": "2.0", "id": 1, "result": {"resultType": "complete", "supportedVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"], "capabilities": {"tools": {}}, "serverInfo": {"name": "enginecheck", "version": "0.1.0"}}}
+{"jsonrpc": "2.0", "id": 2, "result": {"resultType": "complete", "tools": [{"name": "engine_plan", "description": "List the downloaded chat models and installed Lemonade engines that could be checked on this machine. Loads nothing.", "inputSchema": {"type": "object", "properties": {"models": {"type": "string", "description": "comma separated parts of model names"}, "max_gb": {"type": "number", "description": "skip larger models (default 8)"}}}}, {"name": "engine_check", "description": "Load each matching model on each installed engine, run the agent checks (plain and streamed chat, tool calls, streamed tool calls, a tool round trip, JSON, JSON schema, stop sequences, max tokens and usage), and return the verdicts plus which model and engine to use for tools, json and chat. Loading may unload other models on the server, so name the models to check.", "inputSchema": {"type": "object", "properties": {"models": {"type": "string", "description": "comma separated parts of model names"}, "max_gb": {"type": "number", "description": "skip larger models (default 8)"}}, "required": ["models"]}}, {"name": "engine_verdicts", "description": "Return the verdicts from this server's last engine_check without loading anything. The result names the Lemonade server it came from.", "inputSchema": {"type": "object", "properties": {}}}], "ttlMs": 3600000, "cacheScope": "public"}}
+{"jsonrpc": "2.0", "id": 3, "result": {"resultType": "complete", "content": [{"type": "text", "text": "No verdicts yet. Run engine_check first."}], "isError": false}}
+
+stderr: warning: `VIRTUAL_ENV=~/.cache/uv/builds-v0/.tmpM8ZBkk` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+

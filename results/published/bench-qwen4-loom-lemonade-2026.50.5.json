@@ -1,0 +1,134 @@
+{
+  "hardware": {
+    "backends": {
+      "loom/hrx": "v0.3.0"
+    },
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "gpu": [
+      {
+        "integrated": true,
+        "name": "AMD Radeon Graphics (gfx1151)",
+        "type": "amd",
+        "vram_gb": 0.5
+      }
+    ],
+    "lemonade_version": "2026.50.5",
+    "os": "linux",
+    "ram_gb": 122.83
+  },
+  "models": [
+    {
+      "checkpoints": {
+        "main": "loom-fun/Qwen-Qwen4-35B-A3B-loom"
+      },
+      "config": {
+        "measurement_runs": 3,
+        "memory_tracking": true,
+        "warmup_runs": 1
+      },
+      "model": "Qwen4-35B-A3B-Loom",
+      "results": [
+        {
+          "backend": "hrx",
+          "backend_args": "",
+          "ctx_size": 4096,
+          "recipe": "loom",
+          "scenarios": [
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 15329.210787,
+                "mean": 12064.448251333335,
+                "min": 9475.844863,
+                "p50": 11388.289104,
+                "p95": 14935.1186187
+              },
+              "failed_runs": 0,
+              "input_tokens": 48,
+              "memory_peak_gb": 94.6,
+              "name": "code-short",
+              "output_tokens": 60,
+              "tps": {
+                "max": 6.33188922649841,
+                "mean": 5.171518400798834,
+                "min": 3.9140958287874317,
+                "p50": 5.26857014711066,
+                "p95": 6.225557318559635
+              },
+              "ttft_ms": {
+                "max": 0.0,
+                "mean": 0.0,
+                "min": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "vram_peak_gb": 46.38811111450195
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 11269.198867,
+                "mean": 10759.346742333333,
+                "min": 10480.591443,
+                "p50": 10528.249917,
+                "p95": 11195.103971999999
+              },
+              "failed_runs": 0,
+              "input_tokens": 195,
+              "memory_peak_gb": 90.2,
+              "name": "code-explain",
+              "output_tokens": 128,
+              "tps": {
+                "max": 12.213051209575712,
+                "mean": 11.909737081768585,
+                "min": 11.358393929388097,
+                "p50": 12.157766106341946,
+                "p95": 12.207522699252335
+              },
+              "ttft_ms": {
+                "max": 0.0,
+                "mean": 0.0,
+                "min": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "vram_peak_gb": 40.96235275268555
+            },
+            {
+              "category": "coding",
+              "duration_ms": {
+                "max": 10441.869814,
+                "mean": 10194.680274666665,
+                "min": 10032.966322,
+                "p50": 10109.204688,
+                "p95": 10408.6033014
+              },
+              "failed_runs": 0,
+              "input_tokens": 364,
+              "memory_peak_gb": 88.4,
+              "name": "code-debug",
+              "output_tokens": 100,
+              "tps": {
+                "max": 9.967141998744966,
+                "mean": 9.811981945506005,
+                "min": 9.576828842083858,
+                "p50": 9.891974995689196,
+                "p95": 9.959625298439388
+              },
+              "ttft_ms": {
+                "max": 0.0,
+                "mean": 0.0,
+                "min": 0.0,
+                "p50": 0.0,
+                "p95": 0.0
+              },
+              "vram_peak_gb": 40.25221252441406
+            }
+          ]
+        }
+      ],
+      "timestamp": "2026-12-05T04:37:51Z"
+    }
+  ],
+  "timestamp": "2026-12-05T04:37:51Z"
+}

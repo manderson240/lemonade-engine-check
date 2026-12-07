@@ -1,0 +1,15 @@
+== b148  version: 0.8.0-dev (build 12013, commit 4a5e53048)
+Available devices:
+  HRX0: AMD Radeon 8060S Graphics (gfx1151) (125780 MiB, 125780 MiB free)
+  Vulkan0: AMD Radeon Graphics (RADV STRIX_HALO) (98816 MiB, 93591 MiB free)
+   PARSES chars 38 tokens 337 stop | start '{\n  "name": "Python",\n  "' | end 'Python",\n  "year": 1991\n}'
+   PARSES chars 38 tokens 337 stop | start '{\n  "name": "Python",\n  "' | end 'Python",\n  "year": 1991\n}'
+   PARSES chars 38 tokens 337 stop | start '{\n  "name": "Python",\n  "' | end 'Python",\n  "year": 1991\n}'
+== b129  version: 10237 (44ee5710d)
+Available devices:
+  HRX0: AMD Radeon 8060S Graphics (Node 1) (gfx1151) (98304 MiB, 98304 MiB free)
+  Vulkan0: AMD Radeon Graphics (RADV STRIX_HALO) (98816 MiB, 93502 MiB free)
+   NOT JSON (Expecting value: line 1 column 1 (char 0) chars 50 tokens 208 stop | start '```json\n{\n  "name": "Pyth' | end 'on",\n  "year": 1991\n}\n```'
+   NOT JSON (Expecting value: line 1 column 1 (char 0) chars 50 tokens 206 stop | start '```json\n{\n  "name": "Pyth' | end 'on",\n  "year": 1991\n}\n```'
+   NOT JSON (Expecting value: line 1 column 1 (char 0) chars 50 tokens 208 stop | start '```json\n{\n  "name": "Pyth' | end 'on",\n  "year": 1991\n}\n```'
+HRX148-DONE

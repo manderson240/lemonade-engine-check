@@ -1,0 +1,38 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  # The enginecheck tool (check, mcp, report, fleet, compare) is standard library only and
+  # should run wherever Lemonade does. The coding agent's sandbox uses POSIX resource limits,
+  # so its tests run on Linux only.
+  tool:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Tool tests (against a fake Lemonade engine)
+        run: >
+          uv run python -m unittest
+          tests.test_check_cli tests.test_mcp tests.test_checks_can_fail tests.test_fleet
+          tests.test_compare tests.test_report_verdicts tests.test_provenance tests.test_ready_report
+      - name: Console script installs and runs
+        run: uv tool run --from . enginecheck --help
+
+  everything-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv run python -m unittest discover -s tests -t .
+      - name: Lint and format (ruff settings in pyproject.toml)
+        run: |
+          uvx ruff@0.17.6 check enginecheck tests scripts
+          uvx ruff@0.17.6 format --check enginecheck tests scripts

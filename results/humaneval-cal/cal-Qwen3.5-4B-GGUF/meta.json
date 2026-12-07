@@ -1,0 +1,14 @@
+{
+  "arm": "cal-Qwen3.5-4B-GGUF",
+  "router": "Qwen3.5-4B-GGUF",
+  "server": "http://localhost:13315",
+  "tasks": 40,
+  "max_steps": 4,
+  "max_cloud_calls": 2,
+  "enable_thinking": false,
+  "report": false,
+  "transport": "gaia",
+  "idle_w_before": null,
+  "energy_note": "on device only (amdgpu power1_average); cloud not measured",
+  "started": "2026-12-04T14:24:49"
+}

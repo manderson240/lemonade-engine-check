@@ -1,0 +1,21 @@
+{
+  "host": "FrameworkDesktop",
+  "machine": "x86_64",
+  "started": "2026-12-05T05:10:56",
+  "server": "http://localhost:13315",
+  "checks": [
+    "chat_basic",
+    "stream_matches",
+    "tool_call",
+    "tool_call_stream",
+    "tool_roundtrip",
+    "json_object",
+    "json_schema",
+    "stop_sequence",
+    "max_tokens_usage",
+    "long_context_8k",
+    "long_context_24k"
+  ],
+  "repeats": 2,
+  "power_sensor": "/sys/class/drm/card1/device/hwmon/hwmon9/power1_average"
+}

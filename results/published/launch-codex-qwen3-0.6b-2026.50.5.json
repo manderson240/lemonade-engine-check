@@ -1,0 +1,78 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-0.6B-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "llama_cpp_build": "b12973",
+ "codex_version": "codex-cli 0.142.5",
+ "command": "lemonade launch codex -m Qwen3-0.6B-GGUF --agent-args \"exec --skip-git-repo-check -s read-only --json 'How many .txt files are in the current directory? Use a shell command to check, then answer with the number.'\"",
+ "workdir": "a scratch folder with three .txt files",
+ "note": "model was already loaded by another client at ctx 8192; nothing was loaded or unloaded",
+ "codex_events": [
+  {
+   "type": "thread.started",
+   "thread_id": "01a24c4b-846d-7b91-931b-7c73aa5400c6"
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_0",
+    "type": "error",
+    "message": "Model metadata for `Qwen3-0.6B-GGUF` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."
+   }
+  },
+  {
+   "type": "turn.started"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 1/5 (stream disconnected before completion: stream closed before response.completed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 2/5 (stream disconnected before completion: stream closed before response.completed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 3/5 (stream disconnected before completion: stream closed before response.completed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 4/5 (stream disconnected before completion: stream closed before response.completed)"
+  },
+  {
+   "type": "error",
+   "message": "Reconnecting... 5/5 (stream disconnected before completion: stream closed before response.completed)"
+  },
+  {
+   "type": "error",
+   "message": "stream disconnected before completion: stream closed before response.completed"
+  },
+  {
+   "type": "turn.failed",
+   "error": {
+    "message": "stream disconnected before completion: stream closed before response.completed"
+   }
+  }
+ ],
+ "server_log": [
+  "2026-12-06 11:59:07.358 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 11:59:07.364 [Info] (Process) 42.55.247.520 W srv  server_chat_: unsupported Responses tool type 'namespace' skipped",
+  "2026-12-06 11:59:07.506 [Error] (Process) 42.55.388.547 E srv    send_error: task id = 1138, error: request (8666 tokens) exceeds the available context size (8192 tokens), try increasing it",
+  "2026-12-06 11:59:07.506 [Error] (StreamingProxy) Backend returned error: 400: {\"error\":{\"code\":400,\"message\":\"request (8666 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8666,\"n_ctx\":8192}}",
+  "2026-12-06 11:59:07.728 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 11:59:07.731 [Info] (Process) 42.55.614.071 W srv  server_chat_: unsupported Responses tool type 'namespace' skipped",
+  "2026-12-06 11:59:07.742 [Error] (Process) 42.55.625.553 E srv    send_error: task id = 1141, error: request (8666 tokens) exceeds the available context size (8192 tokens), try increasing it",
+  "2026-12-06 11:59:07.743 [Error] (StreamingProxy) Backend returned error: 400: {\"error\":{\"code\":400,\"message\":\"request (8666 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8666,\"n_ctx\":8192}}",
+  "2026-12-06 11:59:08.130 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06 11:59:08.133 [Info] (Process) 42.56.016.375 W srv  server_chat_: unsupported Responses tool type 'namespace' skipped",
+  "2026-12-06 11:59:08.145 [Error] (Process) 42.56.028.460 E srv    send_error: task id = 1144, error: request (8666 tokens) exceeds the available context size (8192 tokens), try increasing it",
+  "2026-12-06 11:59:08.146 [Error] (StreamingProxy) Backend returned error: 400: {\"error\":{\"code\":400,\"message\":\"request (8666 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":8666,\"n_ctx\":8192}}"
+ ],
+ "overflow_probes": {
+  "llama-server direct, streamed /v1/responses": "HTTP 400 with the context error message",
+  "Lemonade streamed /v1/messages": "HTTP 200, event: error with type error and the message",
+  "Lemonade streamed /v1/chat/completions": "HTTP 200, data line with an error object (the usual OpenAI compatible mid-stream shape)",
+  "Lemonade streamed /v1/responses": "HTTP 200, data line with an error object and no event type"
+ }
+}

@@ -1,0 +1,37 @@
+[
+ {
+  "label": "llamacpp:rocm",
+  "family": "Qwen3.6-35B-A3B",
+  "model": "Qwen3.6-35B-A3B-GGUF",
+  "load_options": {
+   "ctx_size": 32768,
+   "llamacpp_backend": "rocm"
+  }
+ },
+ {
+  "label": "llamacpp:vulkan",
+  "family": "Qwen3.6-35B-A3B",
+  "model": "Qwen3.6-35B-A3B-GGUF",
+  "load_options": {
+   "ctx_size": 32768,
+   "llamacpp_backend": "vulkan"
+  }
+ },
+ {
+  "label": "llamacpp:cpu",
+  "family": "Qwen3.6-35B-A3B",
+  "model": "Qwen3.6-35B-A3B-GGUF",
+  "load_options": {
+   "ctx_size": 32768,
+   "llamacpp_backend": "cpu"
+  }
+ },
+ {
+  "label": "flm:npu",
+  "family": "Qwen3.6-35B-A3B",
+  "model": "qwen3.6-moe-35b-a3b-FLM",
+  "load_options": {
+   "ctx_size": 32768
+  }
+ }
+]

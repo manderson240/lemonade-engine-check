@@ -1,0 +1,4 @@
+{"tool_error_streak":"0"} -> qwen3.5:4b 
+{"tool_error_streak":"1"} -> user.Qwen4-35B-A3B-llamacpp-vulkan 
+{"tool_error_streak":"3"} -> deepseek-v4.1-flash 
+{"consent":"denied","tool_error_streak":"3"} -> user.Qwen4-35B-A3B-llamacpp-vulkan 

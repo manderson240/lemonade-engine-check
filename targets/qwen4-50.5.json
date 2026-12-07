@@ -1,0 +1,26 @@
+[
+  {
+    "label": "llamacpp:vulkan",
+    "family": "Qwen4-35B-A3B",
+    "model": "Qwen4-35B-A3B-GGUF",
+    "load_options": {"ctx_size": 32768, "llamacpp_backend": "vulkan"}
+  },
+  {
+    "label": "llamacpp:rocm",
+    "family": "Qwen4-35B-A3B",
+    "model": "Qwen4-35B-A3B-GGUF",
+    "load_options": {"ctx_size": 32768, "llamacpp_backend": "rocm"}
+  },
+  {
+    "label": "loom:hrx",
+    "family": "Qwen4-35B-A3B",
+    "model": "Qwen4-35B-A3B-Loom",
+    "load_options": {"ctx_size": 32768}
+  },
+  {
+    "label": "gufo:rocm",
+    "family": "Qwen4-35B-A3B",
+    "model": "Qwen4-35B-A3B-Gufo",
+    "load_options": {"ctx_size": 32768}
+  }
+]

@@ -1,0 +1,163 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-4B-GGUF",
+ "checkpoint": "unsloth/Qwen3-4B-GGUF:Q4_0",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 32768,
+ "note": "I loaded this model into a free slot for this run and unloaded it afterwards",
+ "checks": {
+  "responses_stream": {
+   "status": "PASS",
+   "detail": "get_weather({\"city\": \"Paris\", \"unit\": \"celsius\"})"
+  },
+  "messages_stream": {
+   "status": "FAIL",
+   "detail": "content blocks start at indexes [1], not 0, 1, 2 in order. The official Messages API SDKs look a block up by its index, so the Python SDK raises IndexError and the TypeScript SDK loses the tool input"
+  }
+ },
+ "command": "lemonade launch codex -m Qwen3-4B-GGUF --agent-args \"exec --skip-git-repo-check -s read-only --json '<task>'\"",
+ "task": "How many .txt files are in the current directory? Use a shell command to check, then answer with the number.",
+ "workdir": "a scratch folder with three .txt files (a.txt, b.txt, c.txt)",
+ "expected_answer": 3,
+ "exit": "exit 0",
+ "versions": [
+  "workdir: a scratch folder with three .txt files",
+  "codex-cli 0.142.5",
+  "lemonade version 2026.50.5"
+ ],
+ "launcher_output": [
+  "Model was provided explicitly; skipping recipe import prompts.",
+  "Launch auth: no API key provided; using default agent auth token.",
+  "Loading model in background: Qwen3-4B-GGUF",
+  "Launching codex...",
+  "InfoProcessManager2026-12-06 15-22-40.908spawnProcess started successfully, PID: 3580066"
+ ],
+ "codex_events": [
+  {
+   "type": "thread.started",
+   "thread_id": "01a24d05-e32a-7ef0-8201-4e79122d2fee"
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_0",
+    "type": "error",
+    "message": "Model metadata for `Qwen3-4B-GGUF` not found. Defaulting to fallback metadata; this can degrade performance and cause issues."
+   }
+  },
+  {
+   "type": "turn.started"
+  },
+  {
+   "type": "item.started",
+   "item": {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"ls -1 | grep -c '\\\\.txt\"'$'\"'\"",
+    "aggregated_output": "",
+    "exit_code": null,
+    "status": "in_progress"
+   }
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"ls -1 | grep -c '\\\\.txt\"'$'\"'\"",
+    "aggregated_output": "3\n",
+    "exit_code": 0,
+    "status": "completed"
+   }
+  },
+  {
+   "type": "item.started",
+   "item": {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"find . -type f -name '*.txt' | wc -l\"",
+    "aggregated_output": "",
+    "exit_code": null,
+    "status": "in_progress"
+   }
+  },
+  {
+   "type": "item.started",
+   "item": {
+    "id": "item_3",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"ls -1 | grep -c '\\\\.txt\"'$'\"'\"",
+    "aggregated_output": "",
+    "exit_code": null,
+    "status": "in_progress"
+   }
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_3",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"ls -1 | grep -c '\\\\.txt\"'$'\"'\"",
+    "aggregated_output": "3\n",
+    "exit_code": 0,
+    "status": "completed"
+   }
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"find . -type f -name '*.txt' | wc -l\"",
+    "aggregated_output": "3\n",
+    "exit_code": 0,
+    "status": "completed"
+   }
+  },
+  {
+   "type": "item.started",
+   "item": {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"find . -type f -name '*.txt' | wc -l\"",
+    "aggregated_output": "",
+    "exit_code": null,
+    "status": "in_progress"
+   }
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/bash -lc \"find . -type f -name '*.txt' | wc -l\"",
+    "aggregated_output": "3\n",
+    "exit_code": 0,
+    "status": "completed"
+   }
+  },
+  {
+   "type": "item.completed",
+   "item": {
+    "id": "item_5",
+    "type": "agent_message",
+    "text": "There are **3** `.txt` files in the current directory. \n\nThe command `find . -type f -name '*.txt' | wc -l` confirms this count."
+   }
+  },
+  {
+   "type": "turn.completed",
+   "usage": {
+    "input_tokens": 17854,
+    "cached_input_tokens": 9157,
+    "output_tokens": 968,
+    "reasoning_output_tokens": 0
+   }
+  }
+ ],
+ "server_log": [
+  "2026-12-06T15:22:47-05:00 FrameworkDesktop lemond[2397718]: 2026-12-06 15:22:47.954 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06T15:22:47-05:00 FrameworkDesktop lemond[2397718]: 2026-12-06 15:22:47.959 [Info] (Process) 0.02.302.240 W srv  server_chat_: unsupported Responses tool type 'namespace' skipped",
+  "2026-12-06T15:23:06-05:00 FrameworkDesktop lemond[2397718]: 2026-12-06 15:23:06.566 [Info] (Server) POST /api/v1/responses - Streaming",
+  "2026-12-06T15:23:06-05:00 FrameworkDesktop lemond[2397718]: 2026-12-06 15:23:06.571 [Info] (Process) 0.20.913.854 W srv  server_chat_: unsupported Responses tool type 'namespace' skipped"
+ ]
+}

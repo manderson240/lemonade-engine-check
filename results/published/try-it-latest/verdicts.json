@@ -1,0 +1,236 @@
+{
+ "server": "http://localhost:13305",
+ "checked_at": "2026-12-05T22:46:14",
+ "targets": [
+  {
+   "model": "Qwen3-0.6B-GGUF",
+   "engine": "llamacpp:cpu",
+   "load_error": null,
+   "checks": {
+    "chat_basic": [
+     "PASS"
+    ],
+    "stream_matches": [
+     "PASS"
+    ],
+    "tool_call": [
+     "PASS"
+    ],
+    "tool_call_stream": [
+     "PASS"
+    ],
+    "tool_roundtrip": [
+     "PASS"
+    ],
+    "json_object": [
+     "PASS"
+    ],
+    "json_schema": [
+     "PASS"
+    ],
+    "stop_sequence": [
+     "PASS"
+    ],
+    "max_tokens_usage": [
+     "PASS"
+    ]
+   },
+   "problems": {},
+   "all_passed": true
+  },
+  {
+   "model": "Qwen3-0.6B-GGUF",
+   "engine": "llamacpp:rocm",
+   "load_error": null,
+   "checks": {
+    "chat_basic": [
+     "PASS"
+    ],
+    "stream_matches": [
+     "PASS"
+    ],
+    "tool_call": [
+     "PASS"
+    ],
+    "tool_call_stream": [
+     "PASS"
+    ],
+    "tool_roundtrip": [
+     "PASS"
+    ],
+    "json_object": [
+     "PASS"
+    ],
+    "json_schema": [
+     "PASS"
+    ],
+    "stop_sequence": [
+     "PASS"
+    ],
+    "max_tokens_usage": [
+     "PASS"
+    ]
+   },
+   "problems": {},
+   "all_passed": true
+  },
+  {
+   "model": "Qwen3-0.6B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "load_error": null,
+   "checks": {
+    "chat_basic": [
+     "PASS"
+    ],
+    "stream_matches": [
+     "PASS"
+    ],
+    "tool_call": [
+     "PASS"
+    ],
+    "tool_call_stream": [
+     "PASS"
+    ],
+    "tool_roundtrip": [
+     "PASS"
+    ],
+    "json_object": [
+     "PASS"
+    ],
+    "json_schema": [
+     "PASS"
+    ],
+    "stop_sequence": [
+     "PASS"
+    ],
+    "max_tokens_usage": [
+     "PASS"
+    ]
+   },
+   "problems": {},
+   "all_passed": true
+  },
+  {
+   "model": "Qwen3-0.6B-HRX",
+   "engine": "llamacpp-hrx:hrx",
+   "load_error": null,
+   "checks": {
+    "chat_basic": [
+     "PASS"
+    ],
+    "stream_matches": [
+     "PASS"
+    ],
+    "tool_call": [
+     "PASS"
+    ],
+    "tool_call_stream": [
+     "PASS"
+    ],
+    "tool_roundtrip": [
+     "PASS"
+    ],
+    "json_object": [
+     "FAIL"
+    ],
+    "json_schema": [
+     "PASS"
+    ],
+    "stop_sequence": [
+     "PASS"
+    ],
+    "max_tokens_usage": [
+     "PASS"
+    ]
+   },
+   "problems": {
+    "json_object": "FAIL: content is not JSON (Expecting value): '```json\\n{\\n  \"name\": \"Python\",\\n  \"year\": 2001\\n}\\n```'"
+   },
+   "all_passed": false
+  }
+ ],
+ "use": {
+  "tools": {
+   "model": "Qwen3-0.6B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13305/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13305/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-0.6B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 1.17,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 3 of the 3 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (1.2 s, load time not counted)",
+   "within_noise_of": [
+    {
+     "model": "Qwen3-0.6B-GGUF",
+     "engine": "llamacpp:rocm",
+     "check_seconds": 1.42
+    }
+   ],
+   "largest_passing": "same"
+  },
+  "json": {
+   "model": "Qwen3-0.6B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13305/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13305/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-0.6B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 1.17,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 3 of the 3 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (1.2 s, load time not counted)",
+   "within_noise_of": [
+    {
+     "model": "Qwen3-0.6B-GGUF",
+     "engine": "llamacpp:rocm",
+     "check_seconds": 1.42
+    }
+   ],
+   "largest_passing": "same"
+  },
+  "chat": {
+   "model": "Qwen3-0.6B-GGUF",
+   "engine": "llamacpp:vulkan",
+   "base_url": "http://localhost:13305/v1",
+   "load": {
+    "method": "POST",
+    "url": "http://localhost:13305/api/v1/load",
+    "body": {
+     "model_name": "Qwen3-0.6B-GGUF",
+     "ctx_size": 32768,
+     "llamacpp_backend": "vulkan"
+    }
+   },
+   "check_seconds": 1.17,
+   "load_first": "send the load request once before the first chat request. Without it Lemonade loads the model with its default engine, which may not be the one checked",
+   "because": "passed 3 of the 3 kinds checked. Goal speed: smallest such model, then the most kinds passed, then the lowest total check time (1.2 s, load time not counted)",
+   "within_noise_of": [
+    {
+     "model": "Qwen3-0.6B-GGUF",
+     "engine": "llamacpp:rocm",
+     "check_seconds": 1.42
+    }
+   ],
+   "largest_passing": "same"
+  }
+ },
+ "goal": "speed",
+ "would_change": {
+  "tools": [],
+  "json": [],
+  "chat": []
+ },
+ "lemonade_version": "2026.50.5"
+}

@@ -1,0 +1,5 @@
+Qwen3-0.6B-HRX on llamacpp-hrx:hrx, json_object:
+   engine: fails every time on the engine process Lemonade started, same launch flags
+   process: /var/cache/lemonade/bin/llamacpp-hrx/hrx/bin/llama-server -m /var/lib/lemonade/.cache/huggingface/hub/models--unsloth--Qwen3-0.6B-GGUF/snapshots/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_0.gguf --ctx-size 32768 --device HRX0 --port 8003 --jinja --metrics --parallel 1
+
+Details: build/bisect2.jsonl

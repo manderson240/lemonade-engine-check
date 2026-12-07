@@ -1,0 +1,1 @@
+{"model": "SD-Turbo-GGUF", "target": "sd-cpp", "check": "image_generate", "status": "PASS", "seconds": 5.19, "detail": "asked 512x512, got (512, 512)", "notes": [], "with": [], "time": "2026-12-06T08:26:08"}

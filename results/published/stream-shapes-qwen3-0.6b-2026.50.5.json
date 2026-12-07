@@ -1,0 +1,37 @@
+{
+ "server_version": "2026.50.5",
+ "model": "Qwen3-0.6B-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "note": "model was already loaded by another client; nothing was loaded or unloaded",
+ "checked_at": "2026-12-06T18:38:43+00:00",
+ "checks": {
+  "responses_stream": {
+   "check": "responses_stream",
+   "status": "PASS",
+   "detail": "get_weather({\"city\": \"Paris\", \"unit\": \"celsius\"})",
+   "seconds": 0.5696037519956008,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": "[\"response.created\", \"response.in_progress\", \"response.output_item.added\", \"response.reasoning_text.delta\", \"response.reasoning_text.delta\", \"response.reasoning_text.delta\", \"response.reasoning_text.delta\", \"response.reasoning_text.delta\", \"response.reasoning_text.delta\", \"response.reasoning_text.de"
+  },
+  "messages_stream": {
+   "check": "messages_stream",
+   "status": "FAIL",
+   "detail": "content blocks start at indexes [1], not 0, 1, 2 in order. The official Messages API SDKs look a block up by its index, so the Python SDK raises IndexError and the TypeScript SDK loses the tool input",
+   "seconds": 1.2691026229877025,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": "[\"message_start\", \"content_block_start\", \"content_block_delta\", \"content_block_delta\", \"content_block_delta\", \"content_block_delta\", \"content_block_delta\", \"content_block_delta\", \"content_block_delta\", \"content_block_stop\", \"message_delta\", \"message_stop\"]"
+  },
+  "responses_stream_error": {
+   "check": "responses_stream_error",
+   "status": "FAIL",
+   "detail": "the server sent an error as a data line with no event type: {\"error\": {\"code\": 400, \"message\": \"request (40187 tokens) exceeds the available context size (8192 tokens), try increasing it\", \"n_ctx\": 8192, \"n_prompt_tokens\": 40187, \"status_code\": 400, \"type\": \"e. A Responses client sees only a disconnect",
+   "seconds": 0.06374304898781702,
+   "ttft_s": null,
+   "completion_tokens": null,
+   "evidence": "[{\"error\": {\"code\": 400, \"message\": \"request (40187 tokens) exceeds the available context size (8192 tokens), try increasing it\", \"n_ctx\": 8192, \"n_prompt_tokens\": 40187, \"status_code\": 400, \"type\": \"exceed_context_size_error\"}}]"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+image_generate       PASS           5.14s  SD-Turbo-GGUF: asked 512x512, got (512, 512)
+image_to_text        FAIL          26.64s  Qwen3.5-4B-GGUF: answer: Apple, blank picture control: apple
+image_to_text        PASS          26.03s  Gemma-4-E2B-it-GGUF: answer: Apple, blank picture control: None
+image_to_text        FAIL          29.31s  Qwen3.5-4B-Loom: answer: Apple, blank picture control: apple
+image_to_text: The guard reported a passing memory spike, so the load waited (Qwen3.5-4B-GGUF 20 s, Gemma-4-E2B-it-GGUF 20 s, Qwen3.5-4B-Loom 20 s).
+image_to_text: Not tried: 11 NPU models that are not loaded (loading one would evict the NPU's resident model).
+image_to_text: Not tried: 8 more downloaded models (--all tries every model).
+
+image: PASS on SD-Turbo-GGUF (asked 512x512)
+image to text: PASS on Gemma-4-E2B-it-GGUF (answer: Apple). FAIL on Qwen3.5-4B-GGUF (answer: Apple), Qwen3.5-4B-Loom (answer: Apple)
+2 of 2 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/image_to_text/media.jsonl

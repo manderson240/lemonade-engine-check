@@ -1,0 +1,6 @@
+image_generate       PASS           5.19s  SD-Turbo-GGUF: asked 512x512, got (512, 512)
+
+image: PASS on SD-Turbo-GGUF (asked 512x512)
+1 of 1 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/image_generate/media.jsonl

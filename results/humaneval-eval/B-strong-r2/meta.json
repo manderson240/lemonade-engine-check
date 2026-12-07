@@ -1,0 +1,14 @@
+{
+  "arm": "B-strong-r2",
+  "router": "user.Qwen4-35B-A3B-llamacpp-vulkan",
+  "server": "http://localhost:13315",
+  "tasks": 124,
+  "max_steps": 4,
+  "max_cloud_calls": 0,
+  "enable_thinking": false,
+  "report": false,
+  "transport": "gaia",
+  "idle_w_before": 78.8,
+  "energy_note": "on device only (amdgpu power1_average); cloud not measured",
+  "started": "2026-12-04T22:45:39"
+}

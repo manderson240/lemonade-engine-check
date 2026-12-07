@@ -1,0 +1,8 @@
+hrx llama-server port: 8004
+/var/cache/lemonade/bin/llamacpp-hrx/hrx/bin/llama-server -m /var/lib/lemonade/.cache/huggingface/hub/models--unsloth--Qwen3-0.6B-GGUF/snapshots/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_0.gguf --ctx-size 16384 --device HRX0 --port 8004 --jinja --metrics --parallel 1
+via lemond :13305    '```json\n{\n  "name": "Python",\n  "year": '
+direct llama-server  '```json\n{\n  "name": "Python",\n  "year": '
+version: 10237 (44ee5710d)
+built with Clang 24.0.0 for Linux x86_64
+version: 1.1.0-dev (build 12973, commit 59b716523)
+built with GNU 11.4.0 for Linux x86_64

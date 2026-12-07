@@ -1,0 +1,6 @@
+audio_generate       PASS          14.54s  ThinkSound-SFX: asked 5s, got 5.0s
+
+audio: PASS on ThinkSound-SFX (asked 5s)
+1 of 1 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/audio_generate/media.jsonl

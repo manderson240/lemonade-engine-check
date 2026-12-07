@@ -1,0 +1,273 @@
+{
+ "facts": {
+  "lemonade_version": "2026.50.5",
+  "server": "http://localhost:13305",
+  "checked_at": "2026-12-05T04:24:17",
+  "pairs_checked": 2,
+  "pairs_passing_every_check": 1,
+  "checks_per_pair": 11,
+  "pairs_that_passed_every_check": [
+   "Qwen3.5-4B-GGUF on llamacpp:vulkan"
+  ],
+  "pairs_with_failures": [
+   {
+    "pair": "qwen3.5-4b-FLM on flm:npu",
+    "failed_checks": [
+     "stop_sequence"
+    ]
+   }
+  ],
+  "pairs_with_errors_but_no_failures": [],
+  "pairs": [
+   {
+    "model": "Qwen3.5-4B-GGUF",
+    "engine": "llamacpp:vulkan",
+    "load_seconds": 3.91,
+    "load_options": {
+     "llamacpp_backend": "vulkan",
+     "ctx_size": 32768
+    },
+    "all_passed": true,
+    "failed_checks": [],
+    "checks": {
+     "chat_basic": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.08
+     },
+     "stream_matches": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.28
+     },
+     "tool_call": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.78
+     },
+     "tool_call_stream": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.67
+     },
+     "tool_roundtrip": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 1.02
+     },
+     "json_object": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.43
+     },
+     "json_schema": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 1.62
+     },
+     "stop_sequence": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.23
+     },
+     "max_tokens_usage": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 0.57
+     },
+     "long_context_8k": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 3.39
+     },
+     "long_context_24k": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 11.52
+     }
+    }
+   },
+   {
+    "model": "qwen3.5-4b-FLM",
+    "engine": "flm:npu",
+    "load_seconds": 4.49,
+    "load_options": {
+     "ctx_size": 32768
+    },
+    "all_passed": false,
+    "failed_checks": [
+     "stop_sequence"
+    ],
+    "checks": {
+     "chat_basic": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 1.17
+     },
+     "stream_matches": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 1.89
+     },
+     "tool_call": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 3.79
+     },
+     "tool_call_stream": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 3.55
+     },
+     "tool_roundtrip": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 5.61
+     },
+     "json_object": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 2.39
+     },
+     "json_schema": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 7.4
+     },
+     "stop_sequence": {
+      "status": "FAIL",
+      "passed": 0,
+      "runs": 2,
+      "seconds": 2.43
+     },
+     "max_tokens_usage": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 2.9
+     },
+     "long_context_8k": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 11.31
+     },
+     "long_context_24k": {
+      "status": "PASS",
+      "passed": 2,
+      "runs": 2,
+      "seconds": 34.41
+     }
+    }
+   }
+  ],
+  "could_not_load": [],
+  "failures": [
+   {
+    "model": "Qwen3.5-4B",
+    "check": "stop_sequence",
+    "failed_on": [
+     "flm:npu"
+    ],
+    "label": "divergence: cross-build",
+    "detail": "generation ran past the stop string: '1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n\\nDONE'"
+   }
+  ],
+  "use_for_each_request_kind": {
+   "tools": {
+    "smallest_passing": "qwen3.5-4b-FLM on flm:npu",
+    "check_seconds": 76.85,
+    "largest_passing": "Qwen3.5-4B-GGUF on llamacpp:vulkan"
+   },
+   "json": {
+    "smallest_passing": "qwen3.5-4b-FLM on flm:npu",
+    "check_seconds": 76.85,
+    "largest_passing": "Qwen3.5-4B-GGUF on llamacpp:vulkan"
+   },
+   "long": {
+    "smallest_passing": "qwen3.5-4b-FLM on flm:npu",
+    "check_seconds": 76.85,
+    "largest_passing": "Qwen3.5-4B-GGUF on llamacpp:vulkan"
+   },
+   "chat": {
+    "smallest_passing": "Qwen3.5-4B-GGUF on llamacpp:vulkan",
+    "check_seconds": 20.59,
+    "largest_passing": "the same"
+   }
+  }
+ },
+ "prompt": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write short plain language accounts of engine checks for developers. Use only the facts given. Never add a number that is not in the facts. Do not write in the first person plural."
+   },
+   {
+    "role": "user",
+    "content": "Write a headline and a short story about this engine check. The facts, as JSON:\n{\n \"lemonade_version\": \"2026.50.5\",\n \"server\": \"http://localhost:13305\",\n \"checked_at\": \"2026-12-05T04:24:17\",\n \"pairs_checked\": 2,\n \"pairs_passing_every_check\": 1,\n \"checks_per_pair\": 11,\n \"pairs_that_passed_every_check\": [\n  \"Qwen3.5-4B-GGUF on llamacpp:vulkan\"\n ],\n \"pairs_with_failures\": [\n  {\n   \"pair\": \"qwen3.5-4b-FLM on flm:npu\",\n   \"failed_checks\": [\n    \"stop_sequence\"\n   ]\n  }\n ],\n \"pairs_with_errors_but_no_failures\": [],\n \"pairs\": [\n  {\n   \"model\": \"Qwen3.5-4B-GGUF\",\n   \"engine\": \"llamacpp:vulkan\",\n   \"load_seconds\": 3.91,\n   \"load_options\": {\n    \"llamacpp_backend\": \"vulkan\",\n    \"ctx_size\": 32768\n   },\n   \"all_passed\": true,\n   \"failed_checks\": [],\n   \"checks\": {\n    \"chat_basic\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.08\n    },\n    \"stream_matches\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.28\n    },\n    \"tool_call\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.78\n    },\n    \"tool_call_stream\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.67\n    },\n    \"tool_roundtrip\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 1.02\n    },\n    \"json_object\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.43\n    },\n    \"json_schema\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 1.62\n    },\n    \"stop_sequence\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.23\n    },\n    \"max_tokens_usage\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 0.57\n    },\n    \"long_context_8k\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 3.39\n    },\n    \"long_context_24k\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 11.52\n    }\n   }\n  },\n  {\n   \"model\": \"qwen3.5-4b-FLM\",\n   \"engine\": \"flm:npu\",\n   \"load_seconds\": 4.49,\n   \"load_options\": {\n    \"ctx_size\": 32768\n   },\n   \"all_passed\": false,\n   \"failed_checks\": [\n    \"stop_sequence\"\n   ],\n   \"checks\": {\n    \"chat_basic\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 1.17\n    },\n    \"stream_matches\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 1.89\n    },\n    \"tool_call\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 3.79\n    },\n    \"tool_call_stream\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 3.55\n    },\n    \"tool_roundtrip\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 5.61\n    },\n    \"json_object\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 2.39\n    },\n    \"json_schema\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 7.4\n    },\n    \"stop_sequence\": {\n     \"status\": \"FAIL\",\n     \"passed\": 0,\n     \"runs\": 2,\n     \"seconds\": 2.43\n    },\n    \"max_tokens_usage\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 2.9\n    },\n    \"long_context_8k\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 11.31\n    },\n    \"long_context_24k\": {\n     \"status\": \"PASS\",\n     \"passed\": 2,\n     \"runs\": 2,\n     \"seconds\": 34.41\n    }\n   }\n  }\n ],\n \"could_not_load\": [],\n \"failures\": [\n  {\n   \"model\": \"Qwen3.5-4B\",\n   \"check\": \"stop_sequence\",\n   \"failed_on\": [\n    \"flm:npu\"\n   ],\n   \"label\": \"divergence: cross-build\",\n   \"detail\": \"generation ran past the stop string: '1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n\\\\nDONE'\"\n  }\n ],\n \"use_for_each_request_kind\": {\n  \"tools\": {\n   \"smallest_passing\": \"qwen3.5-4b-FLM on flm:npu\",\n   \"check_seconds\": 76.85,\n   \"largest_passing\": \"Qwen3.5-4B-GGUF on llamacpp:vulkan\"\n  },\n  \"json\": {\n   \"smallest_passing\": \"qwen3.5-4b-FLM on flm:npu\",\n   \"check_seconds\": 76.85,\n   \"largest_passing\": \"Qwen3.5-4B-GGUF on llamacpp:vulkan\"\n  },\n  \"long\": {\n   \"smallest_passing\": \"qwen3.5-4b-FLM on flm:npu\",\n   \"check_seconds\": 76.85,\n   \"largest_passing\": \"Qwen3.5-4B-GGUF on llamacpp:vulkan\"\n  },\n  \"chat\": {\n   \"smallest_passing\": \"Qwen3.5-4B-GGUF on llamacpp:vulkan\",\n   \"check_seconds\": 20.59,\n   \"largest_passing\": \"the same\"\n  }\n }\n}"
+   }
+  ],
+  "schema": {
+   "type": "object",
+   "properties": {
+    "headline": {
+     "type": "string"
+    },
+    "story": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "headline",
+    "story"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "writers": [
+  {
+   "model": "qwen3.5-4b-FLM",
+   "engine": "flm:npu",
+   "load_options": {
+    "ctx_size": 32768
+   },
+   "attempts": [
+    {
+     "seconds": 18.64,
+     "raw_reply": "{\n  \"headline\": \"Qwen3.5-4B-GGUF on llamacpp:vulkan passes all checks; qwen3.5-4b-FLM fails stop_sequence\",\n  \"story\": \"An engine check ran at http://localhost:13305 on December 5, 2026, using version 2026.50.5 of the testing suite. The system evaluated two model-engine pairs across eleven checks per pair.\\n\\nThe first configuration, Qwen3.5-4B-GGUF running on llamacpp:vulkan with a context size of 32768, passed every check without failure or error conditions.\\n\\nThe second configuration, qwen3.5-4b-FLM running on flm:npu with a context size of 32768, failed the stop_sequence check. The failure detail indicates that generation output continued past the intended stop string ('1\\\\n2\\\\n...\\\\nDONE'). All other checks for this pair passed.\\n\\nNo models were unable to load during this run.\"\n}",
+     "finish_reason": "stop",
+     "completion_tokens": 238,
+     "verdict": "ACCEPTED",
+     "reason": null
+    }
+   ],
+   "seconds": 18.64,
+   "raw_reply": "{\n  \"headline\": \"Qwen3.5-4B-GGUF on llamacpp:vulkan passes all checks; qwen3.5-4b-FLM fails stop_sequence\",\n  \"story\": \"An engine check ran at http://localhost:13305 on December 5, 2026, using version 2026.50.5 of the testing suite. The system evaluated two model-engine pairs across eleven checks per pair.\\n\\nThe first configuration, Qwen3.5-4B-GGUF running on llamacpp:vulkan with a context size of 32768, passed every check without failure or error conditions.\\n\\nThe second configuration, qwen3.5-4b-FLM running on flm:npu with a context size of 32768, failed the stop_sequence check. The failure detail indicates that generation output continued past the intended stop string ('1\\\\n2\\\\n...\\\\nDONE'). All other checks for this pair passed.\\n\\nNo models were unable to load during this run.\"\n}",
+   "finish_reason": "stop",
+   "completion_tokens": 238,
+   "verdict": "ACCEPTED",
+   "reason": null,
+   "headline": "Qwen3.5-4B-GGUF on llamacpp:vulkan passes all checks; qwen3.5-4b-FLM fails stop_sequence",
+   "story": "An engine check ran at http://localhost:13305 on December 5, 2026, using version 2026.50.5 of the testing suite. The system evaluated two model-engine pairs across eleven checks per pair.\n\nThe first configuration, Qwen3.5-4B-GGUF running on llamacpp:vulkan with a context size of 32768, passed every check without failure or error conditions.\n\nThe second configuration, qwen3.5-4b-FLM running on flm:npu with a context size of 32768, failed the stop_sequence check. The failure detail indicates that generation output continued past the intended stop string ('1\\n2\\n...\\nDONE'). All other checks for this pair passed.\n\nNo models were unable to load during this run."
+  }
+ ],
+ "written_at": "2026-12-06T08:46:40"
+}

@@ -1,0 +1,7 @@
+lemonade reply: '```json\n{\n  "name": "Python",\n  "year": 2001\n}\n```'
+direct reply:   '```json\n{\n  "name": "Python",\n  "year": 1991\n}\n```'
+direct_kwargs reply: '```json\n{\n  "name": "Python",\n  "year": 2001\n}\n```'
+params that differ (lemonade, direct with chat_template_kwargs): none
+params that differ (lemonade, direct):
+   generation_prompt: "<|im_start|>assistant\n<think>\n\n</think>\n\n"  |  "<|im_start|>assistant\n"
+SLOTS-DONE

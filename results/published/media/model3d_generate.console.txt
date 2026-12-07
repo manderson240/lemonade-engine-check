@@ -1,0 +1,6 @@
+model3d_generate     PASS         259.85s  TRELLIS-3D: 1 meshes in a 4448176 byte GLB
+
+3D: PASS on TRELLIS-3D (1 meshes in a 4448176 byte GLB)
+1 of 1 modalities passed on local silicon through one Lemonade server.
+
+Details: results/published/media/model3d_generate/media.jsonl

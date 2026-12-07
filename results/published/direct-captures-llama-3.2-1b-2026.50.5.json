@@ -1,0 +1,196 @@
+{
+ "server_version": "2026.50.5",
+ "captured_at": "2026-12-07T00:43:40+00:00",
+ "model": "Llama-3.2-1B-Instruct-GGUF",
+ "engine": "llamacpp:vulkan",
+ "ctx_size": 8192,
+ "lemond_base_url": "http://localhost:13315",
+ "engine_base_url": "http://127.0.0.1:8002",
+ "engine_launch_command": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-server -m /var/lib/lemonade/.cache/huggingface/hub/models--unsloth--Llama-3.2-1B-Instruct-GGUF/snapshots/b69aef112e9f895e6f98d7ae0949f72ff09aa401/Llama-3.2-1B-Instruct-UD-Q4_K_XL.gguf --ctx-size 8192 --port 8002 --jinja --metrics --parallel 1",
+ "note": "lemond direct on :13315, no guard in front. The engine address is the llama-server process lemond started for this model. The same request bodies went to both. I loaded the model for this capture and unloaded it afterwards.",
+ "requests": {
+  "overflow": {
+   "model": "Llama-3.2-1B-Instruct-GGUF",
+   "stream": true,
+   "max_output_tokens": 64,
+   "input": "<40000 words, then the weather question>"
+  },
+  "tool_msg": {
+   "model": "Llama-3.2-1B-Instruct-GGUF",
+   "stream": true,
+   "max_tokens": 2048,
+   "messages": [
+    {
+     "role": "user",
+     "content": "What is the weather in Paris? Use the tool."
+    }
+   ],
+   "tools": [
+    {
+     "name": "get_weather",
+     "description": "Get the weather for a city",
+     "input_schema": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     }
+    }
+   ]
+  },
+  "no_think": "tool_msg with ' /no_think' appended to the user message"
+ },
+ "captures": {
+  "responses_overflow_via_lemond": {
+   "url": "http://localhost:13315/v1/responses",
+   "http_status": 200,
+   "content_type": "text/event-stream",
+   "raw_stream": [
+    "data: {\"error\":{\"code\":400,\"message\":\"request (40042 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"n_ctx\":8192,\"n_prompt_tokens\":40042,\"status_code\":400,\"type\":\"exceed_context_size_error\"}}",
+    ""
+   ]
+  },
+  "responses_overflow_engine_direct": {
+   "url": "http://127.0.0.1:8002/v1/responses",
+   "http_status": 400,
+   "content_type": "application/json; charset=utf-8",
+   "raw_stream": [
+    "{\"error\":{\"code\":400,\"message\":\"request (40042 tokens) exceeds the available context size (8192 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":40042,\"n_ctx\":8192}}"
+   ]
+  },
+  "messages_tool_via_lemond": {
+   "url": "http://localhost:13315/v1/messages",
+   "http_status": 200,
+   "content_type": "text/event-stream",
+   "raw_stream": [
+    "event: message_start",
+    "data: {\"message\":{\"content\":[],\"id\":\"chatcmpl-YOecG7nIvBX95BybTLNaH6vIMmBfpFGA\",\"model\":\"Llama-3.2-1B-Instruct-GGUF\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}},\"type\":\"message_start\"}",
+    "",
+    "event: content_block_start",
+    "data: {\"content_block\":{\"id\":\"TUlZgcFIoHHg7F8NpsCeHoDkP88QQtjI\",\"input\":{},\"name\":\"get_weather\",\"type\":\"tool_use\"},\"index\":1,\"type\":\"content_block_start\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"{\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"city\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"\\\":\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\" \\\"\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"Paris\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"\\\"}\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_stop",
+    "data: {\"index\":1,\"type\":\"content_block_stop\"}",
+    "",
+    "event: message_delta",
+    "data: {\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}",
+    "",
+    "event: message_stop",
+    "data: {\"type\":\"message_stop\"}",
+    ""
+   ]
+  },
+  "messages_tool_engine_direct": {
+   "url": "http://127.0.0.1:8002/v1/messages",
+   "http_status": 200,
+   "content_type": "text/event-stream",
+   "raw_stream": [
+    "event: message_start",
+    "data: {\"type\":\"message_start\",\"message\":{\"id\":\"chatcmpl-qp8QBsSE69gLq9d3l9g6LQHSDVp6IHNH\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"/var/lib/lemonade/.cache/huggingface/hub/models--unsloth--Llama-3.2-1B-Instruct-GGUF/snapshots/b69aef112e9f895e6f98d7ae0949f72ff09aa401/Llama-3.2-1B-Instruct-UD-Q4_K_XL.gguf\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"cache_read_input_tokens\":126,\"input_tokens\":58,\"output_tokens\":0}}}",
+    "",
+    "event: content_block_start",
+    "data: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"MYIQCarPZ78bWgZwi03qMZfwnGunk8SC\",\"name\":\"get_weather\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"city\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" \\\"\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"Paris\"}}",
+    "",
+    "event: content_block_delta",
+    "data: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"}\"}}",
+    "",
+    "event: content_block_stop",
+    "data: {\"type\":\"content_block_stop\",\"index\":0}",
+    "",
+    "event: message_delta",
+    "data: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":24},\"timings\":{\"cache_n\":126,\"prompt_n\":58,\"prompt_ms\":20.179,\"prompt_per_token_ms\":0.3479137931034483,\"prompt_per_second\":2874.2752366321424,\"predicted_n\":24,\"predicted_ms\":138.354,\"predicted_per_token_ms\":6.015391304347827,\"predicted_per_second\":166.2402243520245}}",
+    "",
+    "event: message_stop",
+    "data: {\"type\":\"message_stop\"}",
+    ""
+   ]
+  },
+  "messages_tool_no_think_via_lemond": {
+   "url": "http://localhost:13315/v1/messages",
+   "http_status": 200,
+   "content_type": "text/event-stream",
+   "raw_stream": [
+    "event: message_start",
+    "data: {\"message\":{\"content\":[],\"id\":\"chatcmpl-nAMyzjClVZIDu1cFrKDQ1Dd6GZ1GO23W\",\"model\":\"Llama-3.2-1B-Instruct-GGUF\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}},\"type\":\"message_start\"}",
+    "",
+    "event: content_block_start",
+    "data: {\"content_block\":{\"id\":\"ylfcrz0GbWMlx8aNRjtJgrtNbN88svxL\",\"input\":{},\"name\":\"get_weather\",\"type\":\"tool_use\"},\"index\":1,\"type\":\"content_block_start\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"{\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"\\\"\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"city\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"\\\":\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\" \\\"\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"Paris\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_delta",
+    "data: {\"delta\":{\"partial_json\":\"\\\"}\",\"type\":\"input_json_delta\"},\"index\":1,\"type\":\"content_block_delta\"}",
+    "",
+    "event: content_block_stop",
+    "data: {\"index\":1,\"type\":\"content_block_stop\"}",
+    "",
+    "event: message_delta",
+    "data: {\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}",
+    "",
+    "event: message_stop",
+    "data: {\"type\":\"message_stop\"}",
+    ""
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+results/*.jsonl
+results/*.meta.json
+!results/published/
+.claude/
+.mcp.json
+report-smoke/
+report-*/
+fleet/*-dry.json
+results/*.log
+results/*.txt
+.venv/
+build/
+enginecheck-out/

@@ -1,0 +1,29 @@
+[
+ {
+  "label": "llamacpp:rocm",
+  "family": "gpt-oss-20b",
+  "model": "gpt-oss-20b-mxfp4-GGUF",
+  "load_options": {
+   "ctx_size": 32768,
+   "llamacpp_backend": "rocm"
+  }
+ },
+ {
+  "label": "llamacpp:vulkan",
+  "family": "gpt-oss-20b",
+  "model": "gpt-oss-20b-mxfp4-GGUF",
+  "load_options": {
+   "ctx_size": 32768,
+   "llamacpp_backend": "vulkan"
+  }
+ },
+ {
+  "label": "llamacpp:cpu",
+  "family": "gpt-oss-20b",
+  "model": "gpt-oss-20b-mxfp4-GGUF",
+  "load_options": {
+   "ctx_size": 32768,
+   "llamacpp_backend": "cpu"
+  }
+ }
+]

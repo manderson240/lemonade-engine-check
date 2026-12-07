@@ -1,0 +1,301 @@
+{
+  "aliases": [
+    {
+      "model_name": "user.Qwen3.5-4B-flm-npu",
+      "recipe": "flm",
+      "checkpoints": {
+        "main": "qwen3.5:4b"
+      },
+      "recipe_options": {
+        "ctx_size": 32768,
+        "pinned": true
+      }
+    },
+    {
+      "model_name": "user.Qwen3.5-4B-llamacpp-vulkan",
+      "recipe": "llamacpp",
+      "checkpoints": {
+        "main": "unsloth/Qwen3.5-4B-GGUF:Qwen3.5-4B-UD-Q4_K_XL.gguf",
+        "mmproj": "unsloth/Qwen3.5-4B-GGUF:mmproj-F16.gguf"
+      },
+      "recipe_options": {
+        "ctx_size": 32768,
+        "llamacpp_backend": "vulkan"
+      }
+    },
+    {
+      "model_name": "user.Qwen4-35B-A3B-llamacpp-vulkan",
+      "recipe": "llamacpp",
+      "checkpoints": {
+        "main": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL",
+        "mmproj": "unsloth/Qwen4-35B-A3B-GGUF:mmproj-F16.gguf"
+      },
+      "recipe_options": {
+        "ctx_size": 32768,
+        "llamacpp_backend": "vulkan"
+      }
+    }
+  ],
+  "policy": {
+    "version": "1",
+    "model_name": "user.Verified-Fleet",
+    "recipe": "collection.router",
+    "components": [
+      "user.Qwen3.5-4B-flm-npu",
+      "user.Qwen3.5-4B-llamacpp-vulkan",
+      "user.Qwen4-35B-A3B-llamacpp-vulkan",
+      "ollama.deepseek-v4.1-flash:cloud"
+    ],
+    "routing": {
+      "candidates": [
+        "user.Qwen3.5-4B-flm-npu",
+        "user.Qwen3.5-4B-llamacpp-vulkan",
+        "user.Qwen4-35B-A3B-llamacpp-vulkan",
+        "ollama.deepseek-v4.1-flash:cloud"
+      ],
+      "default_model": "user.Qwen3.5-4B-llamacpp-vulkan",
+      "rules": [
+        {
+          "id": "private-step",
+          "match": {
+            "all": [
+              {
+                "metadata": {
+                  "key": "consent",
+                  "equals": "denied"
+                }
+              },
+              {
+                "metadata": {
+                  "key": "tool_error_streak",
+                  "any": [
+                    "1",
+                    "2",
+                    "3"
+                  ]
+                }
+              }
+            ]
+          },
+          "route_to": "user.Qwen4-35B-A3B-llamacpp-vulkan",
+          "outputs": {
+            "reason": "consent denied, local step model",
+            "engine": "llamacpp:vulkan",
+            "model": "Qwen4-35B-A3B-GGUF",
+            "size_gb": 34.6,
+            "agent_solved": 0.925
+          }
+        },
+        {
+          "id": "private-tools",
+          "match": {
+            "all": [
+              {
+                "metadata": {
+                  "key": "consent",
+                  "equals": "denied"
+                }
+              },
+              {
+                "has_tools": true
+              }
+            ]
+          },
+          "route_to": "user.Qwen3.5-4B-flm-npu",
+          "outputs": {
+            "reason": "consent denied, stays local"
+          }
+        },
+        {
+          "id": "private",
+          "match": {
+            "metadata": {
+              "key": "consent",
+              "equals": "denied"
+            }
+          },
+          "route_to": "user.Qwen3.5-4B-llamacpp-vulkan",
+          "outputs": {
+            "reason": "consent denied, stays local"
+          }
+        },
+        {
+          "id": "escalate-after-tool-errors",
+          "match": {
+            "metadata": {
+              "key": "tool_error_streak",
+              "any": [
+                "3"
+              ]
+            }
+          },
+          "route_to": "ollama.deepseek-v4.1-flash:cloud",
+          "outputs": {
+            "reason": "3 tool errors in a row on local engines"
+          }
+        },
+        {
+          "id": "local-step",
+          "match": {
+            "metadata": {
+              "key": "tool_error_streak",
+              "any": [
+                "1",
+                "2"
+              ]
+            }
+          },
+          "route_to": "user.Qwen4-35B-A3B-llamacpp-vulkan",
+          "outputs": {
+            "reason": "tool error on the first local model",
+            "engine": "llamacpp:vulkan",
+            "model": "Qwen4-35B-A3B-GGUF",
+            "size_gb": 34.6,
+            "agent_solved": 0.925
+          }
+        },
+        {
+          "id": "tools",
+          "match": {
+            "has_tools": true
+          },
+          "route_to": "user.Qwen3.5-4B-flm-npu",
+          "outputs": {
+            "engine": "flm:npu",
+            "model": "qwen3.5-4b-FLM",
+            "passed": [
+              "tool_call",
+              "tool_call_stream",
+              "tool_roundtrip"
+            ],
+            "size_gb": 3.2,
+            "check_s": 16.7,
+            "engine_build": null
+          }
+        },
+        {
+          "id": "long-context",
+          "match": {
+            "min_chars": 16000
+          },
+          "route_to": "user.Qwen3.5-4B-flm-npu",
+          "outputs": {
+            "engine": "flm:npu",
+            "model": "qwen3.5-4b-FLM",
+            "passed": [
+              "long_context_8k",
+              "long_context_24k"
+            ],
+            "size_gb": 3.2,
+            "check_s": 55.8,
+            "engine_build": null
+          }
+        },
+        {
+          "id": "json",
+          "match": {
+            "metadata": {
+              "key": "kind",
+              "equals": "json"
+            }
+          },
+          "route_to": "user.Qwen3.5-4B-flm-npu",
+          "outputs": {
+            "engine": "flm:npu",
+            "model": "qwen3.5-4b-FLM",
+            "passed": [
+              "json_object",
+              "json_schema"
+            ],
+            "size_gb": 3.2,
+            "check_s": 11.59,
+            "engine_build": null
+          }
+        }
+      ]
+    }
+  },
+  "amd_validator": [],
+  "chosen": {
+    "tools": "user.Qwen3.5-4B-flm-npu",
+    "json": "user.Qwen3.5-4B-flm-npu",
+    "long": "user.Qwen3.5-4B-flm-npu",
+    "chat": "user.Qwen3.5-4B-llamacpp-vulkan",
+    "step": "user.Qwen4-35B-A3B-llamacpp-vulkan"
+  },
+  "candidates": [
+    {
+      "alias": "user.Qwen3.5-4B-llamacpp-vulkan",
+      "family": "Qwen3.5-4B",
+      "target": "llamacpp:vulkan",
+      "model": "Qwen3.5-4B-GGUF",
+      "size_gb": 3.34,
+      "kinds": [
+        "tools",
+        "json",
+        "long",
+        "chat"
+      ],
+      "secs": {
+        "tools": 2.92,
+        "json": 2.51,
+        "long": 19.19,
+        "chat": 1.45
+      },
+      "load_options": {
+        "ctx_size": 32768,
+        "llamacpp_backend": "vulkan"
+      },
+      "engine_build": "b12973",
+      "server_version": "2026.50.3"
+    },
+    {
+      "alias": "user.Qwen3.5-4B-flm-npu",
+      "family": "Qwen3.5-4B",
+      "target": "flm:npu",
+      "model": "qwen3.5-4b-FLM",
+      "size_gb": 3.2,
+      "kinds": [
+        "tools",
+        "json",
+        "long"
+      ],
+      "secs": {
+        "tools": 16.7,
+        "json": 11.59,
+        "long": 55.8,
+        "chat": 11.68
+      },
+      "load_options": {
+        "ctx_size": 32768
+      },
+      "engine_build": null,
+      "server_version": "2026.50.3"
+    },
+    {
+      "alias": "user.Qwen4-35B-A3B-llamacpp-vulkan",
+      "family": "Qwen4-35B-A3B",
+      "target": "llamacpp:vulkan",
+      "model": "Qwen4-35B-A3B-GGUF",
+      "size_gb": 34.6,
+      "kinds": [
+        "tools",
+        "json",
+        "long",
+        "chat"
+      ],
+      "secs": {
+        "tools": 2.85,
+        "json": 2.86,
+        "long": 30.04,
+        "chat": 2.01
+      },
+      "load_options": {
+        "ctx_size": 32768,
+        "llamacpp_backend": "vulkan"
+      },
+      "engine_build": "b12973",
+      "server_version": "2026.50.3"
+    }
+  ]
+}
