@@ -36,7 +36,7 @@ run as a live page in your browser. More commands and options:
 Everything below ran on one AMD Ryzen AI Max+ 395 (Strix Halo, 128 GB) through official Lemonade
 releases, and each item links to the committed evidence.
 
-**Local scored the same as cloud on a coding benchmark.** Through Lemonade 2026.50.3, a local Qwen4-35B-A3B
+**Local solved as many coding tasks as cloud, in both runs.** Through Lemonade 2026.50.3, a local Qwen4-35B-A3B
 on llama.cpp Vulkan solved 113 and 112 of 124 HumanEval+ tasks and the cloud model
 `deepseek-v4.1-flash` solved 113 and 112, two runs each, with zero cloud calls allowed for the
 local runs. Paired on the same tasks, the difference is 0 points with a 95% interval of 5 to 6
@@ -59,11 +59,11 @@ shell task:
 The first pair was my setup control, so it is not an independent test. On the other two, 4 of 6
 calls held: both ready calls worked, and Codex failed on both pairs where it was called not ready.
 On Loom, Codex failed on the route the checker flagged: Loom answered its Responses requests with
-"model not found". On
-Qwen3-0.6B, Codex sent a request of 8218 tokens into an 8192 context. The two misses were cautious:
-pi and opencode on Qwen3-0.6B were called not ready and worked, because the large request check
-sends about 20k tokens, and on this small task they used at most 1884 and 7513. Every cell, the
-server log and what was not run: [AGREEMENT.md](results/published/harness-study/AGREEMENT.md).
+"model not found". On Qwen3-0.6B in this study, Codex sent a request of 8218 tokens into an 8192
+context. The two misses were cautious: pi and opencode on Qwen3-0.6B were called not ready and
+worked, because the large request check sends about 20k tokens, and on this small task they used at
+most 1884 and 7513. Every cell, the server log and what was not run:
+[AGREEMENT.md](results/published/harness-study/AGREEMENT.md).
 
 **One server, every engine, the same checks.** One Lemonade server loaded Qwen3-4B on llama.cpp
 CPU, ROCm and Vulkan, on Loom and on FastFlowLM on the NPU

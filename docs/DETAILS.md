@@ -492,7 +492,7 @@ skipped 11 NPU models that were not loaded and 8 more downloaded models (`--all`
 
 ## What I measured on one Strix Halo machine
 
-- **Local scored the same as cloud, after up to 4 agent steps.** Through Lemonade, Qwen4-35B-A3B on llama.cpp
+- **Local solved as many tasks as cloud, after up to 4 agent steps.** Through Lemonade, Qwen4-35B-A3B on llama.cpp
   Vulkan solved 113 and 112 of 124 HumanEval+ tasks over two runs, the same as the cloud model I routed
   through Lemonade. On the first try it solved fewer: 107 and 110, against 112 and 112 for cloud.
 - **Lemonade shows which engine each model is ready on.** Qwen3-4B passes every agent check I could
@@ -643,7 +643,7 @@ claim from these numbers.
 
 The pre-registered evaluation is in [`EVAL.md`](../EVAL.md). It was written before the runs, and its
 amendments are dated. HumanEval+ tasks 40 to 163 (124 tasks), graded by EvalPlus. Through Lemonade,
-the local Qwen4-35B-A3B matched the cloud model on the final answer: 113 and 112 for both, over two
+the local Qwen4-35B-A3B solved as many tasks as the cloud model on the final answer: 113 and 112 for both, over two
 runs each. On the first answer, before any test feedback, local solved 107 and 110 and cloud 112 and
 112. The local arm could not call the cloud: each B-strong `meta.json` names the router
 `user.Qwen4-35B-A3B-llamacpp-vulkan` and sets `max_cloud_calls: 0`. The per task `cloud_calls`
