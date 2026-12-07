@@ -91,201 +91,205 @@ Four shell commands, three
 files counted, exit 0.
 
 24
-00:01:19,800 --> 00:01:21,660
+00:01:19,847 --> 00:01:21,707
 Then I tested the calls themselves.
 
 25
-00:01:21,660 --> 00:01:23,650
+00:01:21,707 --> 00:01:23,657
 I committed the checker's call for
 
 26
-00:01:23,650 --> 00:01:26,655
+00:01:23,657 --> 00:01:26,862
 each agent, then ran Codex, pi and
 
 27
-00:01:26,655 --> 00:01:28,950
+00:01:26,862 --> 00:01:28,907
 opencode on the same small task.
 
 28
-00:01:28,950 --> 00:01:31,805
-On Loom, Codex failed as predicted, because
+00:01:28,907 --> 00:01:31,157
+On Loom, Codex failed as predicted,
 
 29
-00:01:31,805 --> 00:01:34,100
-Loom does not serve the Responses route,
+00:01:31,157 --> 00:01:33,427
+on the route the checker flagged, which
 
 30
-00:01:34,100 --> 00:01:36,070
-and pi and opencode worked.
+00:01:33,427 --> 00:01:35,617
+Loom answered with model not found,
 
 31
-00:01:36,070 --> 00:01:40,540
-On Qwen3 0.6B, Codex failed as predicted,
+00:01:35,617 --> 00:01:37,567
+and pi and opencode worked.
 
 32
-00:01:40,540 --> 00:01:43,025
-but pi and opencode worked where the
+00:01:37,567 --> 00:01:42,647
+On Qwen3 0.6B, Codex failed as predicted,
 
 33
-00:01:43,025 --> 00:01:44,130
-checker said not ready.
+00:01:42,647 --> 00:01:44,762
+but pi and opencode worked where the
 
 34
-00:01:44,130 --> 00:01:46,040
-On this small task they needed less
+00:01:44,762 --> 00:01:47,227
+checker said not ready.
 
 35
-00:01:46,040 --> 00:01:49,080
-than its 20 thousand token check.
+00:01:47,227 --> 00:01:49,027
+On this small task they needed less
 
 36
-00:01:49,080 --> 00:01:51,280
-4 of 6 calls held.
+00:01:49,027 --> 00:01:51,407
+than its 20 thousand token check.
 
 37
-00:01:52,950 --> 00:01:56,585
-Through Lemonade, local Qwen4 35B
+00:01:51,407 --> 00:01:53,417
+4 of 6 calls held.
 
 38
-00:01:56,585 --> 00:02:00,500
-A3B on Vulkan solved 113 and 112
+00:01:55,175 --> 00:01:58,810
+Through Lemonade, local Qwen4 35B
 
 39
-00:02:00,500 --> 00:02:03,600
-of 124 HumanEval plus tasks.
+00:01:58,810 --> 00:02:02,725
+A3B on Vulkan solved 113 and 112
 
 40
-00:02:03,600 --> 00:02:07,680
-The cloud model solved 113 and 112, and the
+00:02:02,725 --> 00:02:05,825
+of 124 HumanEval plus tasks.
 
 41
-00:02:07,680 --> 00:02:11,020
-local runs were allowed zero cloud calls.
+00:02:05,825 --> 00:02:09,905
+The cloud model solved 113 and 112, and the
 
 42
-00:02:11,020 --> 00:02:13,960
-On 124 tasks a paired test finds
+00:02:09,905 --> 00:02:13,245
+local runs were allowed zero cloud calls.
 
 43
-00:02:13,960 --> 00:02:16,410
-no difference, which rules out
+00:02:13,245 --> 00:02:16,185
+On 124 tasks a paired test finds
 
 44
-00:02:16,410 --> 00:02:19,100
-a large gap, not a small one.
+00:02:16,185 --> 00:02:18,635
+no difference, which rules out
 
 45
-00:02:20,940 --> 00:02:25,260
-Lemonade runs these engines on one AMD chip.
+00:02:18,635 --> 00:02:21,325
+a large gap, not a small one.
 
 46
-00:02:25,260 --> 00:02:27,977
-FastFlowLM on the NPU.
+00:02:23,165 --> 00:02:27,485
+Lemonade runs these engines on one AMD chip.
 
 47
-00:02:27,977 --> 00:02:30,490
-llama.cpp on the iGPU with Vulkan
+00:02:27,485 --> 00:02:30,202
+FastFlowLM on the NPU.
 
 48
-00:02:30,490 --> 00:02:33,670
-and ROCm, and on the CPU.
+00:02:30,202 --> 00:02:32,715
+llama.cpp on the iGPU with Vulkan
 
 49
-00:02:33,670 --> 00:02:34,170
-And Loom.
+00:02:32,715 --> 00:02:35,895
+and ROCm, and on the CPU.
 
 50
-00:02:34,120 --> 00:02:36,190
-The checker asks the server what it
+00:02:35,895 --> 00:02:36,395
+And Loom.
 
 51
-00:02:36,190 --> 00:02:38,770
-has instead of assuming hardware.
+00:02:36,345 --> 00:02:38,415
+The checker asks the server what it
 
 52
-00:02:40,410 --> 00:02:42,860
-Because it is one endpoint, I swept 15
+00:02:38,415 --> 00:02:40,995
+has instead of assuming hardware.
 
 53
-00:02:42,860 --> 00:02:45,440
-model and engine pairs in one pass.
+00:02:42,635 --> 00:02:45,085
+Because it is one endpoint, I swept 15
 
 54
-00:02:45,440 --> 00:02:48,020
-On 12 of them, an over-long Responses
+00:02:45,085 --> 00:02:47,665
+model and engine pairs in one pass.
 
 55
-00:02:48,020 --> 00:02:50,750
-request came back as a bare data line.
+00:02:47,665 --> 00:02:50,245
+On 12 of them, an over-long Responses
 
 56
-00:02:50,750 --> 00:02:54,475
-I captured it as HTTP 200 on two models.
+00:02:50,245 --> 00:02:52,975
+request came back as a bare data line.
 
 57
-00:02:54,475 --> 00:02:57,250
-Codex showed only a disconnect for it.
+00:02:52,975 --> 00:02:56,700
+I captured it as HTTP 200 on two models.
 
 58
-00:02:57,250 --> 00:03:00,300
-On the other 3, Loom and FLM, the same route
+00:02:56,700 --> 00:02:59,475
+Codex showed only a disconnect for it.
 
 59
-00:03:00,300 --> 00:03:03,190
-answered not found as a bare data line too.
+00:02:59,475 --> 00:03:02,525
+On the other 3, Loom and FLM, the same route
 
 60
-00:03:03,190 --> 00:03:06,440
-On 13 of the 15, a streamed Messages
+00:03:02,525 --> 00:03:05,415
+answered not found as a bare data line too.
 
 61
-00:03:06,440 --> 00:03:10,150
-tool call starts at block 1.
+00:03:05,415 --> 00:03:08,665
+On 13 of the 15, a streamed Messages
 
 62
-00:03:10,150 --> 00:03:14,660
-Open pull request 4334, by its code,
+00:03:08,665 --> 00:03:12,375
+tool call starts at block 1.
 
 63
-00:03:14,660 --> 00:03:17,590
-numbers that call from 0, and I wrote
+00:03:12,375 --> 00:03:16,885
+Open pull request 4334, by its code,
 
 64
-00:03:17,590 --> 00:03:19,930
-a code test for that on its branch.
+00:03:16,885 --> 00:03:19,815
+numbers that call from 0, and I wrote
 
 65
-00:03:21,500 --> 00:03:24,680
-The same checks are an MCP server, I
+00:03:19,815 --> 00:03:22,155
+a code test for that on its branch.
 
 66
-00:03:24,680 --> 00:03:28,450
-connected the official MCP SDK to it,
+00:03:23,725 --> 00:03:26,905
+The same checks are an MCP server, I
 
 67
-00:03:28,450 --> 00:03:30,660
-so a coding agent can ask which local
+00:03:26,905 --> 00:03:30,675
+connected the official MCP SDK to it,
 
 68
-00:03:30,660 --> 00:03:33,280
-engine passed before it picks one.
+00:03:30,675 --> 00:03:32,885
+so a coding agent can ask which local
 
 69
-00:03:34,900 --> 00:03:38,030
-Voice by kokoro, art by SD Turbo,
+00:03:32,885 --> 00:03:35,505
+engine passed before it picks one.
 
 70
-00:03:38,030 --> 00:03:39,910
-captions timed by Whisper, all
+00:03:37,125 --> 00:03:40,255
+Voice by kokoro, art by SD Turbo,
 
 71
-00:03:39,910 --> 00:03:41,390
-on this Lemonade server.
+00:03:40,255 --> 00:03:42,135
+captions timed by Whisper, all
 
 72
-00:03:41,390 --> 00:03:43,890
-The checker is MIT licensed.
+00:03:42,135 --> 00:03:43,615
+on this Lemonade server.
 
 73
-00:03:43,890 --> 00:03:46,010
+00:03:43,615 --> 00:03:46,115
+The checker is MIT licensed.
+
+74
+00:03:46,115 --> 00:03:48,235
 Run it on your Lemonade.

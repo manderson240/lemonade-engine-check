@@ -72,7 +72,7 @@ SEGMENTS = [
             "Qwen3-0.6B at 8192:   Codex no, failed.   pi, opencode no, worked",
             "4 of 6 held. Predictions committed before any agent ran",
         ],
-        "say": "Then I tested the calls themselves. I committed the checker's call for each agent, then ran Codex, pi and opencode on the same small task. On Loom, Codex failed as predicted, because Loom does not serve the Responses route, and pi and opencode worked. On Qwen3 0.6B, Codex failed as predicted, but pi and opencode worked where the checker said not ready. On this small task they needed less than its 20 thousand token check. 4 of 6 calls held.",
+        "say": "Then I tested the calls themselves. I committed the checker's call for each agent, then ran Codex, pi and opencode on the same small task. On Loom, Codex failed as predicted, on the route the checker flagged, which Loom answered with model not found, and pi and opencode worked. On Qwen3 0.6B, Codex failed as predicted, but pi and opencode worked where the checker said not ready. On this small task they needed less than its 20 thousand token check. 4 of 6 calls held.",
     },
     {
         "id": "05_humaneval",
